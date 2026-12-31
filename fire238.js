@@ -1302,7 +1302,7 @@ async function initializeFire238Map() {
         },
 
         {
-            collapsed: false
+            collapsed: window.matchMedia("(max-width: 768px)").matches
         }
 
     ).addTo(map);
@@ -1354,46 +1354,49 @@ async function initializeFire238Map() {
     });
 
     /* Dynamic burn severity legend */
-
-    const legend = L.control({
-
-        position: "bottomright"
-
-    });
+    const mobileScreen = window.matchMedia("(max-width: 768px)");
+    let legendCollapsed = mobileScreen.matches;
+    const legend = L.control({ position: "bottomright" });
+    let refreshLegend = () => {};
 
     legend.onAdd = function () {
-
-        const div = L.DomUtil.create(
-            "div",
-            "fire238-map-legend"
-        );
-
+        const div = L.DomUtil.create("div", "fire238-map-legend");
         div.innerHTML = `
-
-        <strong>Burn Severity</strong>
-
-        ${raster.classes.map(item => `
-
-            <div class="fire238-legend-row">
-
-                <span style="
-                    background: ${item.color};
-                "></span>
-
-                ${item.label}
-
+            <strong>Burn Severity</strong>
+            <button type="button" class="mobile-legend-toggle"
+                aria-controls="fire238-legend-items"></button>
+            <div id="fire238-legend-items">
+                ${raster.classes.map(item => `
+                    <div class="fire238-legend-row">
+                        <span style="background: ${item.color};"></span>
+                        ${item.label}
+                    </div>
+                `).join("")}
             </div>
-
-        `).join("")}
-
-    `;
-
+        `;
+        const button = div.querySelector("button");
+        const items = div.querySelector("#fire238-legend-items");
+        refreshLegend = function () {
+            const collapsed = mobileScreen.matches && legendCollapsed;
+            items.hidden = collapsed;
+            button.textContent = collapsed ? "Show legend +" : "Hide legend −";
+            button.setAttribute("aria-expanded", String(!collapsed));
+        };
+        button.addEventListener("click", () => {
+            legendCollapsed = !legendCollapsed;
+            refreshLegend();
+        });
+        L.DomEvent.disableClickPropagation(div);
+        L.DomEvent.disableScrollPropagation(div);
+        refreshLegend();
         return div;
-
     };
-
     legend.addTo(map);
-
+    mobileScreen.addEventListener("change", event => {
+        legendCollapsed = event.matches;
+        refreshLegend();
+        map.invalidateSize();
+    });
 
     /* Synchronize legend with raster visibility */
 

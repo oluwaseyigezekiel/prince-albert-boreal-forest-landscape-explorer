@@ -1869,7 +1869,9 @@ async function initializeWildfireMap(fires) {
 
     /* Layer controls */
 
-    L.control.layers(
+    const mobileScreen = window.matchMedia("(max-width: 768px)");
+
+    const layerControl = L.control.layers(
 
         {
             "Light basemap": light,
@@ -1883,7 +1885,7 @@ async function initializeWildfireMap(fires) {
         },
 
         {
-            collapsed: false
+            collapsed: mobileScreen.matches
         }
 
     ).addTo(map);
@@ -2038,9 +2040,10 @@ legend.onAdd = function () {
         "wildfire-map-legend"
     );
 
-    div.innerHTML = `
+    const items = L.DomUtil.create("div", "wildfire-legend-items");
+    items.id = "wildfire-legend-items";
+    items.innerHTML = `
 
-        <strong>Map Legend</strong><br>
 
         <i style="background:#BF692F"></i>
         Human-caused wildfire<br>
@@ -2060,7 +2063,40 @@ legend.onAdd = function () {
 
     `;
 
+    const title = L.DomUtil.create("strong", "", div);
+    title.textContent = "Map Legend";
+
+    const toggle = L.DomUtil.create("button", "mobile-legend-toggle", div);
+    toggle.type = "button";
+    toggle.setAttribute("aria-controls", items.id);
+    div.appendChild(items);
+
+    let collapsed = mobileScreen.matches;
+
+    function renderLegend() {
+        const hidden = mobileScreen.matches && collapsed;
+        items.hidden = hidden;
+        toggle.textContent = hidden ? "Show legend +" : "Hide legend −";
+        toggle.setAttribute("aria-expanded", String(!hidden));
+    }
+
+    toggle.addEventListener("click", () => {
+        collapsed = !collapsed;
+        renderLegend();
+    });
+
+    mobileScreen.addEventListener("change", event => {
+        collapsed = event.matches;
+        renderLegend();
+        layerControl.options.collapsed = event.matches;
+        if (event.matches) layerControl.collapse();
+        else layerControl.expand();
+        map.invalidateSize();
+    });
+
+    renderLegend();
     L.DomEvent.disableClickPropagation(div);
+    L.DomEvent.disableScrollPropagation(div);
 
     return div;
 

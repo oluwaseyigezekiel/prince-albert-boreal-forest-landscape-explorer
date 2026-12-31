@@ -1,9 +1,10 @@
 /* ==========================================
-   PRINCE ALBERT LANDSCAPE EXPLORER
+   PRINCE ALBERT BOREAL FOREST LANDSCAPE EXPLORER
    MAPS AND METHODOLOGY
    ========================================== */
 
 async function loadJSON(path) {
+
     const response = await fetch(path);
 
     if (!response.ok) {
@@ -11,6 +12,7 @@ async function loadJSON(path) {
     }
 
     return response.json();
+
 }
 
 
@@ -26,6 +28,15 @@ async function initializeLandscapeMap() {
             "data/spatial_manifest.json"
         );
 
+        /* Mobile screen detection */
+
+        const mobileScreen = window.matchMedia(
+            "(max-width: 768px)"
+        );
+
+        let legendCollapsed = mobileScreen.matches;
+
+
         /* Initialize map */
 
         const map = L.map("landscapeMap", {
@@ -33,6 +44,7 @@ async function initializeLandscapeMap() {
             zoomSnap: 0.25,
             zoomDelta: 0.5
         });
+
 
         /* Custom rendering panes */
 
@@ -44,6 +56,7 @@ async function initializeLandscapeMap() {
 
         map.createPane("landscapeBoundaryPane");
         map.getPane("landscapeBoundaryPane").style.zIndex = 430;
+
 
         /* ==========================================
            BASEMAPS
@@ -249,48 +262,75 @@ async function initializeLandscapeMap() {
 
 
         /* ==========================================
-           LAYER SELECTION PANEL
+           RESPONSIVE LAYER SELECTION PANEL
            ========================================== */
 
-        L.control.layers(
+        const baseMaps = {
 
-            {
-                "Light basemap": light,
-                "OpenStreetMap": osm
-            },
+            "Light basemap": light,
 
-            {
-                "Saskatchewan boundary": provinceLayer,
+            "OpenStreetMap": osm
 
-                "Prince Albert TSA": tsaLayer,
+        };
 
-                "Ecoregions": ecoregionLayer,
 
-                "Forest inventory coverage": friLayer,
+        const overlayMaps = {
 
-                "Historical harvest (2011–2020)":
-                    rasterLayers.harvest,
+            "Saskatchewan boundary": provinceLayer,
 
-                "Historical wildfire (2011–2020)":
-                    rasterLayers.wildfire,
+            "Prince Albert TSA": tsaLayer,
 
-                "2025 wildfire perimeters":
-                    wildfireLayer,
+            "Ecoregions": ecoregionLayer,
 
-                "Fire 238 burn severity":
-                    rasterLayers.burn_severity,
+            "Forest inventory coverage": friLayer,
 
-                "Fire 238 perimeter":
-                    fire238Layer
-            },
+            "Historical harvest (2011–2020)":
+                rasterLayers.harvest,
 
-            {
-                collapsed: false,
-                autoZIndex: false,
-                position: "topright"
+            "Historical wildfire (2011–2020)":
+                rasterLayers.wildfire,
+
+            "2025 wildfire perimeters":
+                wildfireLayer,
+
+            "Fire 238 burn severity":
+                rasterLayers.burn_severity,
+
+            "Fire 238 perimeter":
+                fire238Layer
+
+        };
+
+
+        let layerControl;
+
+
+        function configureLayerControl() {
+
+            if (layerControl) {
+
+                layerControl.remove();
+
             }
 
-        ).addTo(map);
+            layerControl = L.control.layers(
+
+                baseMaps,
+
+                overlayMaps,
+
+                {
+                    collapsed: mobileScreen.matches,
+                    autoZIndex: false,
+                    position: "topright"
+                }
+
+            ).addTo(map);
+
+        }
+
+
+        configureLayerControl();
 
 
         /* ==========================================
@@ -298,9 +338,13 @@ async function initializeLandscapeMap() {
            ========================================== */
 
         L.control.scale({
+
             imperial: false,
+
             metric: true,
+
             position: "bottomleft"
+
         }).addTo(map);
 
 
@@ -340,20 +384,27 @@ async function initializeLandscapeMap() {
             if (animate) {
 
                 map.flyToBounds(bounds, {
+
                     padding: [25, 25],
+
                     duration: 1.2
+
                 });
 
             } else {
 
                 map.fitBounds(bounds, {
+
                     padding: [25, 25]
+
                 });
 
             }
 
             if (focusSelector) {
+
                 focusSelector.value = selected;
+
             }
 
         }
@@ -407,8 +458,11 @@ async function initializeLandscapeMap() {
         if (opacitySlider) {
 
             opacitySlider.addEventListener(
+
                 "input",
+
                 updateRasterOpacity
+
             );
 
             updateRasterOpacity();
@@ -514,7 +568,7 @@ async function initializeLandscapeMap() {
 
 
         /* ==========================================
-           DYNAMIC MAP LEGEND
+           RESPONSIVE DYNAMIC MAP LEGEND
            ========================================== */
 
         const landscapeLegend = L.control({
@@ -527,11 +581,12 @@ async function initializeLandscapeMap() {
         landscapeLegend.onAdd = function () {
 
             this.container = L.DomUtil.create(
-                "div",
-                "landscape-map-legend"
-            );
 
-            this.container.style.maxHeight = "280px";
+                "div",
+
+                "landscape-map-legend"
+
+            );
 
             this.container.style.overflowY = "auto";
 
@@ -552,16 +607,37 @@ async function initializeLandscapeMap() {
 
         landscapeLegend.update = function () {
 
+            if (!this.container) return;
+
             const activeLegends = legendDefinitions.filter(
 
                 item => map.hasLayer(item.layer)
 
             );
 
+
             this.container.style.display =
                 activeLegends.length ? "block" : "none";
 
-            this.container.innerHTML = activeLegends.map(
+
+            this.container.style.maxHeight =
+                mobileScreen.matches ? "140px" : "280px";
+
+
+            const isCollapsed =
+                mobileScreen.matches && legendCollapsed;
+
+
+            this.container.classList.toggle(
+
+                "mobile-legend-collapsed",
+
+                isCollapsed
+
+            );
+
+
+            const legendContent = activeLegends.map(
 
                 item => `
 
@@ -597,6 +673,62 @@ async function initializeLandscapeMap() {
 
             ).join("");
 
+
+            this.container.innerHTML = `
+
+                <button
+                    type="button"
+                    class="mobile-legend-toggle"
+                    aria-expanded="${!isCollapsed}"
+                    aria-controls="landscape-legend-items"
+                >
+
+                    ${isCollapsed
+                        ? "Legend ▸"
+                        : "Legend ▾"}
+
+                </button>
+
+                <div
+                    id="landscape-legend-items"
+                    ${isCollapsed ? "hidden" : ""}
+                >
+
+                    ${legendContent}
+
+                </div>
+
+            `;
+
+
+            const toggleButton =
+                this.container.querySelector(
+                    ".mobile-legend-toggle"
+                );
+
+
+            if (toggleButton) {
+
+                L.DomEvent.on(
+
+                    toggleButton,
+
+                    "click",
+
+                    event => {
+
+                        L.DomEvent.stop(event);
+
+                        legendCollapsed = !legendCollapsed;
+
+                        this.update();
+
+                    }
+
+                );
+
+            }
+
         };
 
 
@@ -623,8 +755,11 @@ async function initializeLandscapeMap() {
                     map.stop();
 
                     map.flyToBounds(bounds, {
+
                         padding: [25, 25],
+
                         duration: 1.2
+
                     });
 
                     if (focusSelector) {
@@ -686,6 +821,42 @@ async function initializeLandscapeMap() {
 
 
         /* ==========================================
+           RESPONSIVE SCREEN SIZE CHANGES
+           ========================================== */
+
+        function handleScreenChange() {
+
+            legendCollapsed = mobileScreen.matches;
+
+            configureLayerControl();
+
+            landscapeLegend.update();
+
+            map.invalidateSize();
+
+        }
+
+
+        if (mobileScreen.addEventListener) {
+
+            mobileScreen.addEventListener(
+
+                "change",
+
+                handleScreenChange
+
+            );
+
+        } else {
+
+            mobileScreen.addListener(
+                handleScreenChange
+            );
+
+        }
+
+
+        /* ==========================================
            INITIAL MAP EXTENT
            ========================================== */
 
@@ -741,8 +912,11 @@ async function initializeLandscapeMap() {
 if (document.readyState === "loading") {
 
     document.addEventListener(
+
         "DOMContentLoaded",
+
         initializeLandscapeMap
+
     );
 
 } else {

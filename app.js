@@ -1,3 +1,4 @@
+
 /* ==========================================
    INTERACTIVE LEAFLET MAP
    ========================================== */
@@ -6,6 +7,17 @@ const landscapeMap = L.map("map", {
     zoomSnap: 0.25,
     zoomDelta: 0.5
 }).setView([54.0, -106.0], 6);
+
+
+/* ==========================================
+   MOBILE SCREEN DETECTION
+   ========================================== */
+
+const mobileScreen = window.matchMedia(
+    "(max-width: 768px)"
+);
+
+let legendCollapsed = mobileScreen.matches;
 
 
 /* ==========================================
@@ -645,10 +657,6 @@ mapLegend.onAdd = function () {
 
     );
 
-    legendContainer.style.maxHeight = "280px";
-
-    legendContainer.style.overflowY = "auto";
-
     L.DomEvent.disableClickPropagation(
         legendContainer
     );
@@ -672,13 +680,83 @@ function updateLegend() {
 
     if (!legendContainer) return;
 
+    const isMobile = mobileScreen.matches;
+
+    const collapsed = isMobile && legendCollapsed;
+
+    legendContainer.classList.toggle(
+        "mobile-legend-collapsed",
+        collapsed
+    );
+
     legendContainer.innerHTML = `
         <div class="legend-title">
             Map Legend
         </div>
     `;
 
+
+    /* MOBILE LEGEND TOGGLE */
+
+    const legendToggle = document.createElement("button");
+
+    legendToggle.type = "button";
+
+    legendToggle.className = "mobile-legend-toggle";
+
+    legendToggle.textContent = collapsed
+        ? "Show legend +"
+        : "Hide legend −";
+
+    legendToggle.setAttribute(
+        "aria-expanded",
+        String(!collapsed)
+    );
+
+    legendToggle.setAttribute(
+        "aria-controls",
+        "overview-legend-items"
+    );
+
+    legendToggle.addEventListener("click", function () {
+
+        legendCollapsed = !legendCollapsed;
+
+        legendContainer.classList.toggle(
+            "mobile-legend-collapsed",
+            legendCollapsed
+        );
+
+        legendToggle.textContent = legendCollapsed
+            ? "Show legend +"
+            : "Hide legend −";
+
+        legendToggle.setAttribute(
+            "aria-expanded",
+            String(!legendCollapsed)
+        );
+
+        legendItems.hidden = legendCollapsed;
+
+    });
+
+    legendContainer.appendChild(legendToggle);
+
+
+    /* LEGEND CONTENT CONTAINER */
+
+    const legendItems = document.createElement("div");
+
+    legendItems.id = "overview-legend-items";
+
+    legendItems.hidden = collapsed;
+
+    legendContainer.appendChild(legendItems);
+
     let visibleItems = 0;
+
+
+    /* GENERATE LEGEND FROM ACTIVE LAYERS */
 
     layerDefinitions.forEach(definition => {
 
@@ -716,7 +794,7 @@ function updateLegend() {
 
             row.appendChild(label);
 
-            legendContainer.appendChild(row);
+            legendItems.appendChild(row);
 
             visibleItems++;
 
@@ -724,6 +802,8 @@ function updateLegend() {
 
     });
 
+
+    /* EMPTY LEGEND MESSAGE */
 
     if (visibleItems === 0) {
 
@@ -734,7 +814,7 @@ function updateLegend() {
         message.textContent =
             "No thematic layers selected";
 
-        legendContainer.appendChild(message);
+        legendItems.appendChild(message);
     }
 }
 
@@ -746,6 +826,22 @@ landscapeMap.on(
     updateLegend
 
 );
+
+
+/* ==========================================
+   RESPONSIVE LEGEND BEHAVIOUR
+   ========================================== */
+
+mobileScreen.addEventListener("change", function (event) {
+
+    legendCollapsed = event.matches;
+
+    updateLegend();
+
+    landscapeMap.invalidateSize();
+
+});
+
 
 updateLegend();
 
@@ -922,7 +1018,9 @@ function returnToStudyArea(animate = false) {
 
     const options = {
 
-        padding: [60, 60],
+        padding: mobileScreen.matches
+            ? [30, 45]
+            : [60, 60],
 
         maxZoom: 9
 
@@ -1145,7 +1243,9 @@ landscapeMap.on("overlayadd", function (event) {
                 bounds,
 
                 {
-                    padding: [40, 40],
+                    padding: mobileScreen.matches
+                        ? [25, 40]
+                        : [40, 40],
 
                     duration: 1.2
                 }
