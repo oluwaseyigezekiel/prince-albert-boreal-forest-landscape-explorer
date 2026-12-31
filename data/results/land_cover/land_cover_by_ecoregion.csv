@@ -1,0 +1,28 @@
+ecoregion_id,ecoregion_name,land_cover_code,land_cover_name,polygon_count,area_ha,pct_inventoried_area,pct_full_ecoregion
+139,Mid-Boreal Uplands,FOR,Upland Forest,197907,897374.4902,46.4709,8.7572
+139,Mid-Boreal Uplands,TWL,Treed Wetland,96351,431944.1707,22.3684,4.2152
+139,Mid-Boreal Uplands,SWL,Shrubby Wetland,40686,213396.3444,11.0508,2.0825
+139,Mid-Boreal Uplands,ALA,Agricultural Land,3411,156719.6728,8.1158,1.5294
+139,Mid-Boreal Uplands,WAT,Water,5126,118205.388,6.1213,1.1535
+139,Mid-Boreal Uplands,OWL,Open Wetland,17525,86411.1185,4.4748,0.8433
+139,Mid-Boreal Uplands,GRS,Grass,3003,13723.0346,0.7107,0.1339
+139,Mid-Boreal Uplands,AUC,Anthropogenic Unclassified,1406,7281.2531,0.3771,0.0711
+139,Mid-Boreal Uplands,RKS,Rock or Sand,728,5991.1903,0.3103,0.0585
+148,Mid-Boreal Lowland,TWL,Treed Wetland,42581,287742.5108,40.0623,13.2825
+148,Mid-Boreal Lowland,SWL,Shrubby Wetland,21399,159067.1181,22.1469,7.3427
+148,Mid-Boreal Lowland,FOR,Upland Forest,28751,132902.0216,18.5039,6.1349
+148,Mid-Boreal Lowland,OWL,Open Wetland,4159,80562.4972,11.2167,3.7188
+148,Mid-Boreal Lowland,WAT,Water,1028,35054.2142,4.8806,1.6181
+148,Mid-Boreal Lowland,ALA,Agricultural Land,140,21190.4906,2.9503,0.9782
+148,Mid-Boreal Lowland,AUC,Anthropogenic Unclassified,178,1366.849,0.1903,0.0631
+148,Mid-Boreal Lowland,GRS,Grass,55,200.181,0.0279,0.0092
+148,Mid-Boreal Lowland,RKS,Rock or Sand,26,151.885,0.0211,0.007
+149,Boreal Transition,ALA,Agricultural Land,23264,1492504.9764,49.8897,27.5508
+149,Boreal Transition,FOR,Upland Forest,216477,879414.9219,29.3961,16.2335
+149,Boreal Transition,TWL,Treed Wetland,48742,185743.4148,6.2088,3.4287
+149,Boreal Transition,SWL,Shrubby Wetland,38195,177591.7494,5.9363,3.2782
+149,Boreal Transition,WAT,Water,9261,133444.9909,4.4606,2.4633
+149,Boreal Transition,OWL,Open Wetland,21464,88365.3653,2.9538,1.6312
+149,Boreal Transition,AUC,Anthropogenic Unclassified,3879,19275.7554,0.6443,0.3558
+149,Boreal Transition,GRS,Grass,2488,9701.2051,0.3243,0.1791
+149,Boreal Transition,RKS,Rock or Sand,1386,5565.8316,0.186,0.1027

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fire 238 | Prince Albert Forest Landscape Explorer</title>
+
+    <title>Prince Albert | Forest Landscape Explorer</title>
+
+    <!-- Stylesheets -->
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript libraries -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0" defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+    <script src="fire238.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+
+    <header>
+
+        <h1>Prince Albert Forest Landscape Explorer</h1>
+
+        <div class="header-meta">
+
+            <p>Saskatchewan, Canada</p>
+
+            <p class="project-author">
+                By Oluwaseyi Ezekiel &middot; 2026
+            </p>
+
+        </div>
+
+        <nav>
+
+            <a href="index.html">Overview</a>
+
+            <a href="forest.html">Forest Inventory</a>
+
+            <a href="disturbance.html">
+                Historical Disturbance
+            </a>
+
+            <a href="wildfires.html">2025 Wildfires</a>
+
+            <a href="fire238.html" aria-current="page">
+                Fire 238
+            </a>
+
+            <a href="methodology.html">
+                Maps &amp; Methodology
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- CASE STUDY OVERVIEW -->
+
+        <section id="case-study-overview">
+
+            <h2>Fire 238: Burn Severity and Forest Inventory Integration</h2>
+
+            <p class="overview-lead">
+                Assessing spatial variations in satellite-derived
+                burn severity and affected forest characteristics
+                within Fire 238.
+            </p>
+
+            <p>
+                Using pre-fire (2024) and post-fire (2026)
+                satellite imagery, differenced Normalized Burn
+                Ratio (dNBR) was calculated and classified
+                at a 20 m analytical resolution. The results
+                were integrated with Forest Resource Inventory
+                (FRI) attributes to identify potential priorities
+                for post-fire assessment and regeneration monitoring.
+            </p>
+
+
+            <div class="section-navigation" role="navigation" aria-label="Fire 238 case study sections">
+
+                <strong>Explore this page</strong>
+
+                <div class="section-links">
+
+                    <a href="#key-statistics">
+                        Key Statistics
+                    </a>
+
+                    <a href="#burn-severity">
+                        Burn Severity
+                    </a>
+
+                    <a href="#inventory-coverage">
+                        Inventory Coverage
+                    </a>
+
+                    <a href="#land-cover">
+                        Land Cover
+                    </a>
+
+                    <a href="#species-groups">
+                        Species Groups
+                    </a>
+
+                    <a href="#spatial-patterns">
+                        Spatial Patterns
+                    </a>
+
+                    <a href="#management-implications">
+                        Management Implications
+                    </a>
+
+                    <a href="#data-sources">
+                        Analytical Considerations
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- KEY STATISTICS -->
+
+        <section id="key-statistics">
+
+            <h2>Fire 238 at a Glance</h2>
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value" id="fire238-assessed-area">—</div>
+
+                    <div class="kpi-label">
+                        Assessed Area
+                    </div>
+
+                </div>
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value" id="fire238-high-severity">—</div>
+
+                    <div class="kpi-label">
+                        Moderate-high and High Severity
+                    </div>
+
+                </div>
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value" id="fire238-fri-area">—</div>
+
+                    <div class="kpi-label">
+                        FRI-Covered Area
+                    </div>
+
+                </div>
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value" id="fire238-fri-percent">—</div>
+
+                    <div class="kpi-label">
+                        Forest Inventory Coverage
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="data-note">
+                Statistics are based on valid 20 m analytical
+                raster pixels. Inventory coverage refers to
+                the assessed raster area intersecting available
+                FRI data.
+            </p>
+
+        </section>
+
+
+        <!-- BURN SEVERITY DISTRIBUTION -->
+
+        <section id="burn-severity">
+
+            <h2>Burn Severity Distribution</h2>
+
+            <p>
+                Seven dNBR classes describe the distribution
+                of spectral change and remotely sensed burn
+                severity across the assessed landscape.
+            </p>
+
+            <div class="chart-card">
+
+                <h3>Distribution of Burn Severity Classes</h3>
+
+                <div class="metric-control">
+
+                    <label for="fire238SeverityMetric">
+                        <strong>Select a metric:</strong>
+                    </label>
+
+                    <select id="fire238SeverityMetric">
+
+                        <option value="area_ha">
+                            Area (ha)
+                        </option>
+
+                        <option value="percentage">
+                            Percentage of assessed area
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="fire238-severity-chart">
+
+                    <canvas id="fire238SeverityChart" role="img"
+                        aria-label="Distribution of Fire 238 burn severity classes">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+            <div class="methodology-note">
+
+                <strong>Burn severity interpretation:</strong>
+
+                <p id="fire238-severity-insight"></p>
+
+            </div>
+
+            <div class="chart-card">
+
+                <h3>Burn Severity Statistical Summary</h3>
+
+                <div class="table-wrapper">
+
+                    <table id="fire238SeverityTable">
+
+                        <thead>
+
+                            <tr>
+                                <th>Severity Class</th>
+                                <th>Pixel Count</th>
+                                <th>Area (ha)</th>
+                                <th>Assessed Area (%)</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <p class="data-note">
+                dNBR measures spectral change rather than
+                field-measured tree mortality, soil damage
+                or ecological burn severity.
+            </p>
+
+        </section>
+
+
+        <!-- FOREST INVENTORY COVERAGE -->
+
+        <section id="inventory-coverage">
+
+            <h2>Forest Resource Inventory Coverage</h2>
+
+            <p>
+                Raster-vector integration establishes the
+                proportion of assessed pixels with available
+                forest inventory attributes.
+            </p>
+
+            <div class="wildfire-cause-grid">
+
+                <div class="chart-card">
+
+                    <h3>Inventory Coverage within Assessed Area</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="fire238CoverageChart" role="img"
+                            aria-label="Forest inventory coverage within the Fire 238 assessed area">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-card">
+
+                    <h3>Raster Integration Quality Assurance</h3>
+
+                    <div class="table-wrapper">
+
+                        <table id="fire238CoverageTable">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Indicator</th>
+                                    <th>Value</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="methodology-note">
+
+                <strong>Inventory coverage interpretation:</strong>
+
+                <p id="fire238-coverage-insight"></p>
+
+            </div>
+
+            <p class="data-note">
+                Areas outside FRI coverage are not necessarily
+                non-forested. Subsequent land cover and species
+                group analyses apply only to the inventory-covered
+                subset of the assessed area.
+            </p>
+
+        </section>
+
+
+        <!-- SEVERITY BY LAND COVER -->
+
+        <section id="land-cover">
+
+            <h2>Burn Severity by Land Cover</h2>
+
+            <p>
+                Mean dNBR and the proportion of area within
+                the two highest severity classes are compared
+                across inventoried land cover classes.
+            </p>
+
+            <div class="wildfire-cause-grid">
+
+                <div class="chart-card">
+
+                    <h3>Mean dNBR by Land Cover Class</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="fire238LandCoverDNBRChart" role="img" aria-label="Mean dNBR by land cover class">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-card">
+
+                    <h3>Moderate-high and High Severity (%)</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="fire238LandCoverHighChart" role="img"
+                            aria-label="Proportion of each land cover class in the two highest severity classes">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="methodology-note">
+
+                <strong>Land cover interpretation:</strong>
+
+                <p id="fire238-land-cover-insight"></p>
+
+            </div>
+
+            <div class="chart-card">
+
+                <h3>Land Cover Severity Summary</h3>
+
+                <div class="table-wrapper">
+
+                    <table id="fire238LandCoverTable">
+
+                        <thead>
+
+                            <tr>
+                                <th>Land Cover Class</th>
+                                <th>Assessed Pixels</th>
+                                <th>Assessed Area (ha)</th>
+                                <th>Mean dNBR</th>
+                                <th>Moderate-high and High (%)</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <p class="data-note">
+                Differences may reflect vegetation characteristics,
+                moisture conditions, spatial location and fire
+                behaviour rather than land cover effects alone.
+            </p>
+
+        </section>
+
+
+        <!-- SEVERITY BY SPECIES GROUP -->
+
+        <section id="species-groups">
+
+            <h2>Burn Severity by Forest Species Group</h2>
+
+            <p>
+                Severity metrics are summarized by species
+                group within the assessed upland forest area.
+            </p>
+
+            <div class="wildfire-cause-grid">
+
+                <div class="chart-card">
+
+                    <h3>Mean dNBR by Species Group</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="fire238SpeciesDNBRChart" role="img" aria-label="Mean dNBR by forest species group">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-card">
+
+                    <h3>Moderate-high and High Severity (%)</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="fire238SpeciesHighChart" role="img"
+                            aria-label="Proportion of each species group in the two highest severity classes">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="methodology-note">
+
+                <strong>Forest composition interpretation:</strong>
+
+                <p id="fire238-species-insight"></p>
+
+            </div>
+
+            <div class="chart-card">
+
+                <h3>Forest Species Group Severity Summary</h3>
+
+                <div class="table-wrapper">
+
+                    <table id="fire238SpeciesTable">
+
+                        <thead>
+
+                            <tr>
+                                <th>Species Group</th>
+                                <th>Assessed Pixels</th>
+                                <th>Assessed Area (ha)</th>
+                                <th>Mean dNBR</th>
+                                <th>Moderate-high and High (%)</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <p class="data-note">
+                Unequal assessed areas, stand characteristics
+                and spatial distribution limit direct comparisons
+                of inherent wildfire susceptibility.
+            </p>
+
+        </section>
+
+
+        <!-- SPATIAL PATTERNS -->
+
+        <section id="spatial-patterns">
+
+            <h2>Spatial Distribution of Burn Severity</h2>
+
+            <p>
+                Explore the spatial relationship between
+                burn severity, the Fire 238 perimeter
+                and available forest inventory coverage.
+            </p>
+
+            <div class="chart-card">
+
+                <div class="fire238-map-controls">
+
+                    <div class="fire238-opacity-control">
+
+                        <label for="fire238Opacity">
+                            Burn severity opacity:
+                        </label>
+
+                        <input type="range" id="fire238Opacity" min="0" max="100" value="85">
+
+                        <span id="fire238OpacityValue">
+                            85%
+                        </span>
+
+                    </div>
+
+                    <button id="resetFire238Map" type="button" class="next-analysis-button">
+
+                        Reset map extent
+
+                    </button>
+
+                </div>
+
+                <div id="fire238Map" aria-label="Interactive map of Fire 238 burn severity">
+                </div>
+
+                <p class="data-note">
+                    Toggle spatial layers and adjust raster
+                    transparency to examine disturbance
+                    patterns and inventory coverage.
+                </p>
+
+            </div>
+
+            <div class="methodology-note">
+
+                <strong>Spatial interpretation:</strong>
+
+                <p id="fire238-spatial-insight"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MANAGEMENT IMPLICATIONS -->
+
+        <section id="management-implications">
+
+            <h2>Forest Management and Recovery Implications</h2>
+
+            <ul>
+
+                <li>
+                    <strong>Post-fire field assessment:</strong>
+                    The two highest severity classes account
+                    for 66.28% of the assessed area, identifying
+                    potential priorities for field validation
+                    and regeneration surveys.
+                </li>
+
+                <li>
+                    <strong>Softwood regeneration:</strong>
+                    Approximately 2,418 ha of assessed softwood
+                    stands fall within the moderate-high and
+                    high severity classes, supporting targeted
+                    regeneration monitoring.
+                </li>
+
+                <li>
+                    <strong>Wetland monitoring:</strong>
+                    Approximately 87.47% of assessed treed
+                    wetlands fall within the two highest
+                    severity classes. Field assessments could
+                    investigate vegetation recovery and
+                    hydrological conditions.
+                </li>
+
+                <li>
+                    <strong>Inventory updates and recovery monitoring:</strong>
+                    Integrating severity maps with inventory
+                    attributes can help identify stands requiring
+                    updated assessments and establish a reference
+                    for subsequent satellite-based recovery monitoring.
+                </li>
+
+            </ul>
+
+            <div class="limitation-note">
+
+                <strong>Decision-support considerations:</strong>
+
+                <p>
+                    Inventory-based interpretations apply only
+                    to the covered 16.93% of the assessed area.
+                    Satellite-derived severity classifications
+                    require field validation before operational
+                    forest management decisions.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATA SOURCES AND LIMITATIONS -->
+
+        <section id="data-sources">
+
+            <h2>Analytical Considerations</h2>
+
+            <ul>
+
+                <li>
+                    Satellite-derived dNBR measures spectral
+                    change rather than direct ecological damage
+                    or vegetation mortality.
+                </li>
+
+                <li>
+                    The extended post-fire assessment period
+                    may capture vegetation recovery, moisture
+                    variation and other environmental changes.
+                </li>
+
+                <li>
+                    Incomplete inventory coverage and unequal
+                    assessed areas limit forest-specific
+                    comparisons and landscape-wide inference.
+                </li>
+
+                <li>
+                    Raster-derived assessed areas may differ
+                    from vector-derived wildfire perimeter areas.
+                    Statistical results use the original 20 m
+                    analytical grid.
+                </li>
+
+            </ul>
+
+            <p>
+                <a href="methodology.html#data-sources">
+                    View data sources, analytical methods
+                    and quality assurance &rarr;
+                </a>
+            </p>
+
+        </section>
+
+
+        <!-- TRANSITION TO METHODOLOGY -->
+
+        <section class="next-analysis">
+
+            <h2>Explore Maps and Methodology</h2>
+
+            <p>
+                Review the consolidated spatial datasets,
+                analytical workflows and quality assurance
+                procedures supporting this project.
+            </p>
+
+            <a href="methodology.html" class="next-analysis-button">
+
+                Explore Maps &amp; Methodology &rarr;
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>Oluwaseyi Ezekiel | 2026</p>
+
+        <p>Independent Geospatial Portfolio Project</p>
+
+    </footer>
+
+</body>
+
+</html>

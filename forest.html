@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Forest Inventory | Prince Albert Forest Landscape Explorer</title>
+
+    <title>Prince Albert | Forest Landscape Explorer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+        defer>
+    </script>
+
+    <!-- Forest inventory JavaScript -->
+    <script src="forest.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+
+    <header>
+
+        <h1>Prince Albert Forest Landscape Explorer</h1>
+
+        <div class="header-meta">
+
+            <p>Saskatchewan, Canada</p>
+
+            <p class="project-author">
+                By Oluwaseyi Ezekiel &middot; 2026
+            </p>
+
+        </div>
+
+        <nav>
+
+            <a href="index.html">Overview</a>
+
+            <a href="forest.html" aria-current="page">
+                Forest Inventory
+            </a>
+
+            <a href="disturbance.html">
+                Historical Disturbance
+            </a>
+
+            <a href="wildfires.html">2025 Wildfires</a>
+
+            <a href="fire238.html">Fire 238</a>
+
+            <a href="methodology.html">
+                Maps &amp; Methodology
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section id="forest-overview">
+
+            <h2>Forest Inventory and Structure</h2>
+
+            <p class="overview-lead">
+                Assessing forest composition, structure
+                and inventory reliability across the
+                Prince Albert Timber Supply Area.
+            </p>
+
+            <p>
+                Using Forest Resource Inventory (FRI) data,
+                spatial analysis and area-weighted statistics,
+                this assessment compares upland forests and
+                treed wetlands by species composition,
+                tree height, canopy closure, basal area
+                and estimated timber volume. Inventory
+                coverage and attribute completeness are
+                evaluated to establish analytical limitations.
+            </p>
+
+
+            <!-- QUICK SECTION NAVIGATION -->
+
+            <div class="section-navigation"
+                role="navigation"
+                aria-label="Forest inventory sections">
+
+                <strong>Explore this page</strong>
+
+                <div class="section-links">
+
+                    <a href="#forest-coverage">
+                        Spatial Coverage
+                    </a>
+
+                    <a href="#forest-indicators">
+                        Key Statistics
+                    </a>
+
+                    <a href="#species-composition">
+                        Species Composition
+                    </a>
+
+                    <a href="#forest-structure">
+                        Forest Structure
+                    </a>
+
+                    <a href="#inventory-year">
+                        Inventory Reference Year
+                    </a>
+
+                    <a href="#forest-data-quality">
+                        Data Summary
+                    </a>
+
+                    <a href="#forest-methodology">
+                        Analytical Considerations
+                    </a>
+
+                </div>
+
+            </div>
+
+            <p id="forest-status"
+                class="data-note"
+                role="status">
+                Loading forest inventory results...
+            </p>
+
+        </section>
+
+
+        <!-- FOREST INVENTORY SPATIAL COVERAGE -->
+
+        <section id="forest-coverage">
+
+            <h2>Forest Inventory Spatial Coverage</h2>
+
+            <p id="coverage-status"
+                class="data-note"
+                role="status">
+                Loading inventory coverage results...
+            </p>
+
+            <div id="coverage-content" hidden>
+
+                <div class="kpi-grid">
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-value"
+                            id="tsa-total-area">—</div>
+
+                        <div class="kpi-label">
+                            Total TSA area (ha)
+                        </div>
+
+                    </div>
+
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-value"
+                            id="fri-covered-area">—</div>
+
+                        <div class="kpi-label">
+                            FRI coverage (ha)
+                        </div>
+
+                    </div>
+
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-value"
+                            id="fri-uncovered-area">—</div>
+
+                        <div class="kpi-label">
+                            Uncovered area (ha)
+                        </div>
+
+                    </div>
+
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-value"
+                            id="fri-coverage-percent">—</div>
+
+                        <div class="kpi-label">
+                            Spatial coverage
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="coverage-visual">
+
+                    <h3>Inventory Coverage Distribution</h3>
+
+                    <div class="coverage-bar"
+                        id="coverage-bar"
+                        role="img"
+                        aria-label="Forest inventory coverage distribution">
+
+                        <div id="coverage-covered"
+                            class="coverage-covered">
+                        </div>
+
+                        <div id="coverage-uncovered"
+                            class="coverage-uncovered">
+                        </div>
+
+                    </div>
+
+
+                    <div class="coverage-legend">
+
+                        <span>
+                            <i class="covered-symbol"></i>
+                            Available FRI coverage
+                        </span>
+
+                        <span>
+                            <i class="uncovered-symbol"></i>
+                            Outside available FRI coverage
+                        </span>
+
+                    </div>
+
+                    <p class="data-note">
+                        Source: Forest Resource Inventory
+                        and Prince Albert TSA boundary.
+                    </p>
+
+                </div>
+
+
+                <div class="methodology-note">
+
+                    <strong>Analytical implication:</strong>
+
+                    <p id="coverage-interpretation"></p>
+
+                    Areas without inventory coverage
+                    are not necessarily non-forested.
+
+                </div>
+
+
+                <a href="methodology.html#landscape-map"
+                    class="overview-button">
+                    View Spatial Coverage on Map &rarr;
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- HEADLINE STATISTICS -->
+
+        <section id="forest-indicators">
+
+            <h2>Analyzed Forest Inventory at a Glance</h2>
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value"
+                        id="upland-area">—</div>
+
+                    <div class="kpi-label">
+                        Analyzed upland forest area
+                    </div>
+
+                </div>
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value"
+                        id="wetland-area">—</div>
+
+                    <div class="kpi-label">
+                        Analyzed treed wetland area
+                    </div>
+
+                </div>
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value"
+                        id="upland-height">—</div>
+
+                    <div class="kpi-label">
+                        Mean upland forest height
+                    </div>
+
+                </div>
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value"
+                        id="wetland-height">—</div>
+
+                    <div class="kpi-label">
+                        Mean treed wetland height
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="data-note">
+                Statistics represent analyzed FRI areas.
+                Means are area-weighted.
+            </p>
+
+        </section>
+
+
+        <!-- SPECIES GROUP COMPOSITION -->
+
+        <section id="species-composition">
+
+            <h2>Forest Species Group Composition</h2>
+
+            <div class="overview-layout forest-analysis-layout">
+
+                <div class="chart-card">
+
+                    <h3>Upland Forest Composition</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="speciesChart"
+                            role="img"
+                            aria-label="Upland forest composition by species group">
+                        </canvas>
+
+                    </div>
+
+                    <p class="data-note">
+                        Percentages are based on the
+                        analyzed upland forest area.
+                    </p>
+
+                </div>
+
+
+                <aside class="insight-panel">
+
+                    <h3>Interpretation</h3>
+
+                    <p id="species-insight"></p>
+
+                    <p>
+                        Mixedwood composition is relevant
+                        to timber planning, habitat diversity
+                        and forest regeneration objectives.
+                    </p>
+
+
+                    <div class="map-guide">
+
+                        <h3>Data Limitation</h3>
+
+                        <p id="wetland-csg-note"></p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOREST STRUCTURE -->
+
+        <section id="forest-structure">
+
+            <h2>Forest Structure and Growing Stock</h2>
+
+            <div class="metric-control">
+
+                <label for="metric-select">
+                    <strong>Select a forest structure metric:</strong>
+                </label>
+
+                <select id="metric-select">
+
+                    <option value="HEIGHT">
+                        Mean tree height
+                    </option>
+
+                    <option value="BA">
+                        Basal area
+                    </option>
+
+                    <option value="CC">
+                        Canopy closure
+                    </option>
+
+                    <option value="GBVOL">
+                        Gross biological volume (m³/ha)
+                    </option>
+
+                    <option value="GMVOL8">
+                        Gross merchantable volume (m³/ha)
+                    </option>
+
+                    <option value="SWD">
+                        Softwood proportion (%)
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="chart-grid">
+
+                <div class="chart-card">
+
+                    <h3>Comparison by Land Class</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="structureChart"
+                            role="img"
+                            aria-label="Forest structure comparison by land class">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chart-card">
+
+                    <h3>Comparison by Upland Species Group</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="groupChart"
+                            role="img"
+                            aria-label="Forest structure comparison by upland species group">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p class="data-note">
+                Area-weighted means exclude missing values
+                but retain valid zeros. Softwood proportion
+                represents the softwood contribution to
+                stand basal area. Inventory-based volumes
+                do not represent confirmed harvestable timber.
+            </p>
+
+
+            <div class="methodology-note">
+
+                <strong>Management relevance:</strong>
+
+                <p>
+                    Analyzed upland forests have greater
+                    mean height (13.02 m), canopy closure
+                    (61.50%) and gross biological volume
+                    (154.78 m³/ha) than treed wetlands.
+                    These differences inform timber resource
+                    assessment, while wetland conservation
+                    remains important for carbon storage,
+                    hydrology and wildlife habitat.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- INVENTORY REFERENCE YEAR -->
+
+        <section id="inventory-year">
+
+            <h2>Inventory Reference Year</h2>
+
+            <div class="overview-layout forest-analysis-layout">
+
+                <div class="chart-card">
+
+                    <h3>Inventory Year Distribution by Area</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="inventoryChart"
+                            role="img"
+                            aria-label="Inventory reference year distribution">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+
+                <aside class="insight-panel">
+
+                    <h3>Inventory Currency</h3>
+
+                    <p id="inventory-insight"></p>
+
+                    <p>
+                        Inventory reference year is not
+                        biological stand age. Subsequent
+                        harvesting, wildfire and forest growth
+                        may have altered stand conditions.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATA QUALITY -->
+
+        <section id="forest-data-quality">
+
+            <h2>Forest Structure Data Summary</h2>
+
+            <p>
+                Area-weighted metrics and attribute
+                completeness by land class.
+            </p>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Land class</th>
+                            <th>Metric</th>
+                            <th>Weighted mean</th>
+                            <th>Valid area (ha)</th>
+                            <th>Missing area (ha)</th>
+                            <th>Invalid area (ha)</th>
+                            <th>Valid coverage (%)</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="forest-summary-table"></tbody>
+
+                </table>
+
+            </div>
+
+            <p class="data-note">
+                Valid coverage measures attribute
+                completeness within each analyzed
+                land class, not spatial coverage
+                across the entire TSA.
+            </p>
+
+        </section>
+
+
+        <!-- DATA SOURCES AND LIMITATIONS -->
+
+        <section id="forest-methodology">
+
+    <h2>Analytical Considerations</h2>
+
+    <ul>
+
+        <li>
+            Results represent available inventory coverage
+            rather than the entire Timber Supply Area.
+        </li>
+
+        <li>
+            Inventory reference years (2017–2019)
+            may not reflect current stand conditions.
+        </li>
+
+        <li>
+            Missing species group attributes restrict
+            composition analysis for treed wetlands.
+        </li>
+
+        <li>
+            Inventory-based volume estimates do not
+            establish commercially harvestable timber.
+        </li>
+
+    </ul>
+
+    <p>
+        <a href="methodology.html#data-sources">
+            View data sources, analytical methods
+            and quality assurance &rarr;
+        </a>
+    </p>
+
+    <a href="disturbance.html"
+        class="overview-button">
+
+        Continue to Historical Disturbance &rarr;
+
+    </a>
+
+</section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>Oluwaseyi Ezekiel | 2026</p>
+
+        <p>Independent Geospatial Portfolio Project</p>
+
+    </footer>
+
+</body>
+
+</html>

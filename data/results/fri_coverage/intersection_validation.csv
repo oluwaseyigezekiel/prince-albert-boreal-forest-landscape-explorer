@@ -1,0 +1,4 @@
+ecoregion_id,ecoregion_name,polygon_count,intersection_area_ha,reference_area_ha,difference_ha,difference_pct
+149,Boreal Transition,365156,2991608.2108,2991608.06,0.1508,5e-06
+139,Mid-Boreal Uplands,366143,1931046.6628,1931046.78,-0.1172,-6e-06
+148,Mid-Boreal Lowland,98317,718237.7674,718237.82,-0.0526,-7e-06

@@ -1,0 +1,8 @@
+fire_id,class_id,class_name,pixel_count,area_ha,percentage,total_assessed_area_ha,pixel_size_m,pre_fire_year,post_fire_year
+238,1,Strong negative change,751,30.04,0.05074057,59203.12,20,2024,2026
+238,2,Moderate negative change,6876,275.04,0.46457011,59203.12,20,2024,2026
+238,3,Low spectral change,75178,3007.12,5.07932690,59203.12,20,2024,2026
+238,4,Low severity,142772,5710.88,9.64624837,59203.12,20,2024,2026
+238,5,Moderate-low severity,273563,10942.52,18.48301238,59203.12,20,2024,2026
+238,6,Moderate-high severity,497624,19904.96,33.62147130,59203.12,20,2024,2026
+238,7,High severity,483314,19332.56,32.65463036,59203.12,20,2024,2026

@@ -1,0 +1,19 @@
+# Local data archive
+*.zip
+
+# Local data preparation script
+22_prepare_dashboard_data.py
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local editor settings
+.vscode/
+
+# Temporary system files
+.DS_Store
+Thumbs.db
+
+# GIS auxiliary metadata
+*.aux.xml

@@ -1,0 +1,8 @@
+metric,count
+total,824121
+empty_geometry,0
+invalid_geometry,0
+zero_area,0
+small_geometry,16372
+small_reported_area,16372
+flagged_records,16372

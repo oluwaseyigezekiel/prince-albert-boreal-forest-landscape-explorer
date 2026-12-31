@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Historical Disturbance | Prince Albert Forest Landscape Explorer</title>
+
+    <title>Prince Albert | Forest Landscape Explorer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer>
+    </script>
+
+    <!-- Chart.js Data Labels -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0" defer>
+    </script>
+
+    <!-- Disturbance JavaScript -->
+    <script src="disturbance.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+
+    <header>
+
+        <h1>Prince Albert Forest Landscape Explorer</h1>
+
+        <div class="header-meta">
+
+            <p>Saskatchewan, Canada</p>
+
+            <p class="project-author">
+                By Oluwaseyi Ezekiel &middot; 2026
+            </p>
+
+        </div>
+
+        <nav>
+
+            <a href="index.html">Overview</a>
+
+            <a href="forest.html">Forest Inventory</a>
+
+            <a href="disturbance.html" aria-current="page">
+                Historical Disturbance
+            </a>
+
+            <a href="wildfires.html">2025 Wildfires</a>
+
+            <a href="fire238.html">Fire 238</a>
+
+            <a href="methodology.html">
+                Maps &amp; Methodology
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section id="disturbance-overview">
+
+            <h2>Historical Forest Disturbance | 2011–2020</h2>
+
+            <p class="overview-lead">
+                Comparing the extent, frequency and spatial
+                configuration of harvesting and wildfire
+                disturbances.
+            </p>
+
+            <p>
+                Using 30 m disturbance rasters, spatial masking
+                and patch-level statistics, this assessment
+                examines harvesting and wildfire patterns
+                within the Prince Albert Timber Supply Area
+                from 2011 to 2020, providing historical context
+                for forest planning and landscape monitoring.
+            </p>
+
+
+            <div class="section-navigation" role="navigation" aria-label="Historical disturbance sections">
+
+                <strong>Explore this page</strong>
+
+                <div class="section-links">
+
+                    <a href="#disturbance-indicators">
+                        Key Statistics
+                    </a>
+
+                    <a href="#annual-disturbance">
+                        Annual Trends
+                    </a>
+
+                    <a href="#disturbance-comparison">
+                        Disturbance Comparison
+                    </a>
+
+                    <a href="#patch-distribution">
+                        Patch Size Distribution
+                    </a>
+
+                    <a href="#spatial-patterns">
+                        Spatial Patterns
+                    </a>
+
+                    <a href="#disturbance-methodology">
+                        Analytical Considerations
+                    </a>
+
+                </div>
+
+            </div>
+
+            <p id="disturbance-status" class="data-note" role="status">
+
+                Loading historical disturbance results...
+
+            </p>
+
+        </section>
+
+
+        <!-- HEADLINE STATISTICS -->
+
+        <section id="disturbance-indicators">
+
+            <h2>Historical Disturbance at a Glance</h2>
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value" id="harvest-area">—</div>
+
+                    <div class="kpi-label">
+                        Total mapped harvested area
+                    </div>
+
+                </div>
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value" id="wildfire-area">—</div>
+
+                    <div class="kpi-label">
+                        Total mapped wildfire area
+                    </div>
+
+                </div>
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value" id="harvest-patches">—</div>
+
+                    <div class="kpi-label">
+                        Mapped harvest patches
+                    </div>
+
+                </div>
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value" id="wildfire-patches">—</div>
+
+                    <div class="kpi-label">
+                        Mapped wildfire patches
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="data-note">
+                Results represent mapped disturbances from
+                2011 to 2020. Individual patches do not
+                necessarily represent independent events.
+            </p>
+
+        </section>
+
+
+        <!-- ANNUAL DISTURBANCE TRENDS -->
+
+        <section id="annual-disturbance">
+
+            <h2>Annual Disturbance Trends</h2>
+
+            <div class="chart-grid">
+
+                <div class="chart-card">
+
+                    <h3>Annual Harvested Area</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="annualHarvestChart" role="img" aria-label="Annual harvested area">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chart-card">
+
+                    <h3>Annual Wildfire Area</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="annualWildfireChart" role="img" aria-label="Annual wildfire area">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="data-note">
+                Independent vertical scales are used to
+                highlight annual variation within each
+                disturbance type.
+            </p>
+
+
+            <div class="methodology-note">
+
+                <strong>Temporal interpretation:</strong>
+
+                <p id="annual-disturbance-insight"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DISTURBANCE COMPARISON -->
+
+        <section id="disturbance-comparison">
+
+            <h2>Harvesting versus Wildfire</h2>
+
+            <div class="metric-control">
+
+                <label for="disturbance-metric">
+                    <strong>Select a comparison metric:</strong>
+                </label>
+
+                <select id="disturbance-metric">
+
+                    <option value="area">
+                        Total disturbance area (ha)
+                    </option>
+
+                    <option value="count">
+                        Patch count
+                    </option>
+
+                    <option value="mean">
+                        Mean patch size (ha)
+                    </option>
+
+                    <option value="median">
+                        Median patch size (ha)
+                    </option>
+
+                    <option value="maximum">
+                        Largest patch (ha)
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="chart-card">
+
+                <h3>Disturbance Characteristics</h3>
+
+                <div class="chart-container forest-chart">
+
+                    <canvas id="disturbanceComparisonChart" role="img" aria-label="Harvest and wildfire comparison">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+
+            <div class="methodology-note">
+
+                <strong>Comparative interpretation:</strong>
+
+                <p id="disturbance-comparison-insight"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PATCH SIZE DISTRIBUTION -->
+
+        <section id="patch-distribution">
+
+            <h2>Disturbance Patch Size Distribution</h2>
+
+            <p>
+                Comparing patch frequency and total disturbed
+                area reveals how disturbance is distributed
+                across different patch size classes.
+            </p>
+
+            <div class="chart-grid">
+
+                <div class="chart-card">
+
+                    <h3>Patch Frequency by Size Class</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="patchDistributionChart" role="img"
+                            aria-label="Disturbance patch frequency by size class">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chart-card">
+
+                    <h3>Disturbance Area by Patch Size Class</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="patchAreaChart" role="img" aria-label="Total disturbance area by patch size class">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="methodology-note">
+
+                <strong>Spatial interpretation:</strong>
+
+                <p id="patch-distribution-insight"></p>
+
+            </div>
+
+            <p class="data-note">
+                Patch sizes are influenced by raster resolution,
+                connectivity rules and study area boundaries.
+            </p>
+
+        </section>
+
+
+        <!-- SPATIAL PATTERNS -->
+
+        <section id="spatial-patterns">
+
+            <h2>Spatial Distribution of Historical Disturbance</h2>
+
+            <p>
+                Explore mapped harvest and wildfire patterns
+                to identify disturbance concentrations and
+                areas for further regeneration, connectivity
+                and landscape monitoring assessments.
+            </p>
+
+            <a href="methodology.html#landscape-map" class="overview-button">
+
+                Explore Historical Disturbance on the Map &rarr;
+
+            </a>
+
+        </section>
+
+
+        <!-- DATA SOURCES AND LIMITATIONS -->
+
+        <section id="disturbance-methodology">
+
+            <h2>Analytical Considerations</h2>
+
+            <ul>
+
+                <li>
+                    Mapped patches represent connected disturbance
+                    pixels rather than individual wildfire incidents
+                    or harvesting operations.
+                </li>
+
+                <li>
+                    Raster resolution, eight-neighbor connectivity
+                    and boundary clipping influence patch size
+                    and area estimates.
+                </li>
+
+                <li>
+                    Areas without mapped disturbance do not
+                    necessarily represent undisturbed forest.
+                </li>
+
+                <li>
+                    Disturbance extent and spatial configuration
+                    do not directly measure ecological impact,
+                    regeneration or management effectiveness.
+                </li>
+
+            </ul>
+
+            <p>
+                <a href="methodology.html#data-sources">
+                    View data sources, analytical methods
+                    and quality assurance &rarr;
+                </a>
+            </p>
+
+            <a href="wildfires.html" class="overview-button">
+
+                Continue to 2025 Wildfire Analysis &rarr;
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>Oluwaseyi Ezekiel | 2026</p>
+
+        <p>Independent Geospatial Portfolio Project</p>
+
+    </footer>
+
+</body>
+
+</html>

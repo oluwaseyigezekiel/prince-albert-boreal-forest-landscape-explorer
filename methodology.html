@@ -1,0 +1,1857 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Maps &amp; Methodology | Prince Albert Forest Landscape Explorer</title>
+
+    <title>Prince Albert | Forest Landscape Explorer</title>
+
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        defer></script>
+
+    <script src="methodology.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+
+    <header>
+
+        <h1>Prince Albert Forest Landscape Explorer</h1>
+
+        <div class="header-meta">
+
+            <p>Saskatchewan, Canada</p>
+
+            <p class="project-author">
+                By Oluwaseyi Ezekiel &middot; 2026
+            </p>
+
+        </div>
+
+        <nav>
+
+            <a href="index.html">Overview</a>
+
+            <a href="forest.html">Forest Inventory</a>
+
+            <a href="disturbance.html">Historical Disturbance</a>
+
+            <a href="wildfires.html">2025 Wildfires</a>
+
+            <a href="fire238.html">Fire 238</a>
+
+            <a href="methodology.html" aria-current="page">
+                Maps &amp; Methodology
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section id="methodology-overview">
+
+            <h2>Maps &amp; Methodology</h2>
+
+            <p class="overview-lead">
+                Spatial datasets, analytical methods and quality
+                assurance supporting the Prince Albert Forest
+                Landscape Explorer.
+            </p>
+
+            <p>
+                This section documents the data sources, spatial
+                processing methods, analytical parameters and
+                validation procedures underlying the forest
+                resource and landscape disturbance assessments.
+            </p>
+
+            <div class="section-navigation"
+                role="navigation"
+                aria-label="Methodology sections">
+
+                <strong>Explore this page</strong>
+
+                <div class="section-links">
+
+                    <a href="#landscape-map">
+                        Interactive Map
+                    </a>
+
+                    <a href="#data-sources">
+                        Data Sources
+                    </a>
+
+                    <a href="#analytical-workflow">
+                        Analytical Workflow
+                    </a>
+
+                    <a href="#analytical-methods">
+                        Analytical Methods
+                    </a>
+
+                    <a href="#quality-assurance">
+                        Quality Assurance
+                    </a>
+
+                    <a href="#limitations">
+                        Limitations &amp; Reproducibility
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERACTIVE LANDSCAPE MAP -->
+
+        <section id="landscape-map">
+
+            <h2>Interactive Landscape Map</h2>
+
+            <p>
+                Explore ecological regions, forest inventory
+                coverage, historical disturbance, 2025 wildfire
+                perimeters and Fire 238 burn severity.
+            </p>
+
+            <div class="chart-card">
+
+                <div class="landscape-map-controls">
+
+                    <div class="landscape-map-control">
+
+                        <label for="landscapeFocus">
+                            Map extent:
+                        </label>
+
+                        <select id="landscapeFocus">
+
+                            <option value="tsa">
+                                Prince Albert TSA
+                            </option>
+
+                            <option value="fire238">
+                                Fire 238
+                            </option>
+
+                            <option value="province">
+                                Saskatchewan
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="landscape-map-control">
+
+                        <label for="landscapeOpacity">
+                            Raster opacity:
+                        </label>
+
+                        <input type="range"
+                            id="landscapeOpacity"
+                            min="0"
+                            max="100"
+                            value="85">
+
+                        <span id="landscapeOpacityValue">
+                            85%
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div id="landscapeMap"
+                    aria-label="Interactive map of forest resources and landscape disturbance">
+                </div>
+
+                <p class="data-note">
+                    Toggle spatial layers, select a geographic
+                    extent and adjust raster transparency
+                    to compare datasets.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATA SOURCES -->
+
+        <section id="data-sources">
+
+            <h2>Data Sources</h2>
+
+            <p>
+                The assessment integrates provincial forest
+                inventory and administrative datasets,
+                national disturbance products and
+                multispectral satellite imagery.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table class="metadata-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Dataset</th>
+                            <th>Provider / Access Source</th>
+                            <th>Reference / Resolution</th>
+                            <th>Application</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+
+                                <a href="https://open.canada.ca/data/en/dataset/0518d6a1-5630-cd57-9235-a215ee02d42e"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    Forest Resource Inventory
+                                    (FRI) – Forest Stands
+
+                                </a>
+
+                            </td>
+
+                            <td>
+                                Saskatchewan Ministry of Environment
+                            </td>
+
+                            <td>
+                                Vector | Inventory reference years
+                                predominantly 2017–2019
+                            </td>
+
+                            <td>
+                                Forest composition, structure,
+                                growing stock and inventory coverage
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <a href="https://open.canada.ca/data/en/dataset/e92b1a52-5f58-76a7-248f-cb9c4960991a"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    Timber Supply Areas
+
+                                </a>
+
+                            </td>
+
+                            <td>
+                                Saskatchewan Ministry of Environment
+                            </td>
+
+                            <td>Vector</td>
+
+                            <td>
+                                Prince Albert study area
+                                delineation and spatial masking
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <a href="https://sis.agr.gc.ca/cansis/nsdb/ecostrat/gis_data.html"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    National Ecological Framework –
+                                    Ecoregions
+
+                                </a>
+
+                            </td>
+
+                            <td>
+                                Agriculture and Agri-Food Canada
+                            </td>
+
+                            <td>Regional vector dataset</td>
+
+                            <td>
+                                Ecological stratification
+                                and landscape context
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <a href="https://www.statcan.gc.ca/"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    Saskatchewan Provincial Boundary
+
+                                </a>
+
+                            </td>
+
+                            <td>Statistics Canada</td>
+
+                            <td>Vector</td>
+
+                            <td>Provincial geographic context</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <a href="https://gee-community-catalog.org/"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    Canadian Forest Harvest
+
+                                </a>
+
+                            </td>
+
+                            <td>
+                                SAT-IO community catalog,
+                                accessed through Google Earth Engine
+                            </td>
+
+                            <td>
+                                1985–2020 source period |
+                                2011–2020 analysis |
+                                30 m analytical grid
+                            </td>
+
+                            <td>
+                                Historical harvest extent,
+                                annual trends and patch analysis
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <a href="https://gee-community-catalog.org/"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    Canadian Forest Fire
+
+                                </a>
+
+                            </td>
+
+                            <td>
+                                SAT-IO community catalog,
+                                accessed through Google Earth Engine
+                            </td>
+
+                            <td>
+                                1985–2020 source period |
+                                2011–2020 analysis |
+                                30 m analytical grid
+                            </td>
+
+                            <td>
+                                Historical wildfire extent,
+                                annual trends and patch analysis
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <a href="https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    National Burned Area Composite (NBAC)
+
+                                </a>
+
+                            </td>
+
+                            <td>
+                                Natural Resources Canada –
+                                Canadian Forest Service
+                            </td>
+
+                            <td>
+                                2025 | Version R3_20261027 |
+                                Vector
+                            </td>
+
+                            <td>
+                                Wildfire extent, reported causes
+                                and forest inventory exposure
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    Sentinel-2 Harmonized
+                                    Surface Reflectance
+
+                                </a>
+
+                            </td>
+
+                            <td>
+                                European Space Agency /
+                                Copernicus
+                            </td>
+
+                            <td>
+                                July–August 2024 and 2026 |
+                                20 m burn severity analysis
+                            </td>
+
+                            <td>
+                                NBR, dNBR and extended
+                                post-fire spectral assessment
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <a href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    Cloud Score+
+
+                                </a>
+
+                            </td>
+
+                            <td>Google</td>
+
+                            <td>
+                                Corresponding Sentinel-2 periods |
+                                10 m
+                            </td>
+
+                            <td>
+                                Cloud screening and
+                                valid observation selection
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- EXACT EARTH ENGINE ASSET IDENTIFIERS -->
+
+            <details class="methodology-note">
+
+                <summary>
+                    <strong>Google Earth Engine dataset identifiers</strong>
+                </summary>
+
+                <p><strong>Historical harvest:</strong></p>
+
+                <p style="overflow-wrap: anywhere;">
+                    <code>projects/sat-io/open-datasets/CA_FOREST/CA_Forest_Harvest_1985-2020</code>
+                </p>
+
+                <p><strong>Historical wildfire:</strong></p>
+
+                <p style="overflow-wrap: anywhere;">
+                    <code>projects/sat-io/open-datasets/CA_FOREST/CA_Forest_Fire_1985-2020</code>
+                </p>
+
+                <p><strong>Sentinel-2 surface reflectance:</strong></p>
+
+                <p style="overflow-wrap: anywhere;">
+                    <code>COPERNICUS/S2_SR_HARMONIZED</code>
+                </p>
+
+                <p><strong>Cloud Score+:</strong></p>
+
+                <p style="overflow-wrap: anywhere;">
+                    <code>GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED</code>
+                </p>
+
+                <p class="data-note">
+                    The historical disturbance products are
+                    identified by their Earth Engine access
+                    assets. Original producer citations and
+                    the exact provincial boundary release
+                    have not been independently confirmed.
+                </p>
+
+            </details>
+
+            <p class="data-note">
+
+                Basemap:
+
+                <a href="https://www.openstreetmap.org/copyright"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    OpenStreetMap contributors
+
+                </a>.
+
+                Original datasets were maintained separately
+                from processed analytical outputs.
+
+            </p>
+
+        </section>
+
+
+        <!-- ANALYTICAL WORKFLOW -->
+
+        <section id="analytical-workflow">
+
+            <h2>Analytical Workflow</h2>
+
+            <p>
+                The project integrates vector and raster
+                processing, statistical analysis, quality
+                assurance and interactive web visualization.
+            </p>
+
+            <div class="workflow-diagram">
+
+                <svg viewBox="0 0 1000 470"
+                    role="img"
+                    aria-labelledby="workflow-title">
+
+                    <title id="workflow-title">
+                        Forest landscape analytical workflow
+                    </title>
+
+                    <defs>
+
+                        <marker id="workflow-arrow"
+                            markerWidth="8"
+                            markerHeight="8"
+                            refX="7"
+                            refY="4"
+                            orient="auto">
+
+                            <path d="M0,0 L8,4 L0,8 Z"
+                                fill="#36745D" />
+
+                        </marker>
+
+                    </defs>
+
+
+                    <!-- CONNECTORS -->
+
+                    <g fill="none"
+                        stroke="#36745D"
+                        stroke-width="2">
+
+                        <path d="M500 75 V100 H180 V125"
+                            marker-end="url(#workflow-arrow)" />
+
+                        <path d="M500 75 V125"
+                            marker-end="url(#workflow-arrow)" />
+
+                        <path d="M500 100 H820 V125"
+                            marker-end="url(#workflow-arrow)" />
+
+                        <path d="M180 205 V235 H500" />
+
+                        <path d="M820 205 V235 H500" />
+
+                        <path d="M500 205 V260"
+                            marker-end="url(#workflow-arrow)" />
+
+                        <path d="M500 320 V345"
+                            marker-end="url(#workflow-arrow)" />
+
+                        <path d="M500 405 V425"
+                            marker-end="url(#workflow-arrow)" />
+
+                    </g>
+
+
+                    <!-- DATA PREPARATION -->
+
+                    <rect x="300" y="10"
+                        width="400" height="65"
+                        rx="6" fill="#173F35" />
+
+                    <text x="500" y="36"
+                        class="wf-title-light">
+
+                        Data Acquisition &amp; Preparation
+
+                    </text>
+
+                    <text x="500" y="57"
+                        class="wf-text-light">
+
+                        QGIS · Python · Google Earth Engine
+
+                    </text>
+
+
+                    <!-- ANALYTICAL BRANCHES -->
+
+                    <g fill="#F0F5F1"
+                        stroke="#36745D"
+                        stroke-width="1.5">
+
+                        <rect x="40" y="125"
+                            width="280" height="80" rx="6" />
+
+                        <rect x="360" y="125"
+                            width="280" height="80" rx="6" />
+
+                        <rect x="680" y="125"
+                            width="280" height="80" rx="6" />
+
+                    </g>
+
+
+                    <!-- FOREST INVENTORY -->
+
+                    <text x="180" y="151"
+                        class="wf-title">
+
+                        Forest Inventory
+
+                    </text>
+
+                    <text x="180" y="174"
+                        class="wf-text">
+
+                        Composition · Structure
+
+                    </text>
+
+                    <text x="180" y="191"
+                        class="wf-text">
+
+                        Inventory coverage
+
+                    </text>
+
+
+                    <!-- DISTURBANCE ANALYSIS -->
+
+                    <text x="500" y="151"
+                        class="wf-title">
+
+                        Disturbance Analysis
+
+                    </text>
+
+                    <text x="500" y="174"
+                        class="wf-text">
+
+                        Harvest · Wildfire
+
+                    </text>
+
+                    <text x="500" y="191"
+                        class="wf-text">
+
+                        Extent · Patch analysis
+
+                    </text>
+
+
+                    <!-- BURN SEVERITY INTEGRATION -->
+
+                    <text x="820" y="151"
+                        class="wf-title">
+
+                        Burn Severity Integration
+
+                    </text>
+
+                    <text x="820" y="174"
+                        class="wf-text">
+
+                        dNBR · Severity classification
+
+                    </text>
+
+                    <text x="820" y="191"
+                        class="wf-text">
+
+                        Forest inventory integration
+
+                    </text>
+
+
+                    <!-- QUALITY ASSURANCE -->
+
+                    <rect x="300" y="260"
+                        width="400" height="60"
+                        rx="6"
+                        fill="#F0F5F1"
+                        stroke="#36745D" />
+
+                    <text x="500" y="284"
+                        class="wf-title">
+
+                        Quality Assurance
+
+                    </text>
+
+                    <text x="500" y="304"
+                        class="wf-text">
+
+                        Spatial, attribute and statistical validation
+
+                    </text>
+
+
+                    <!-- DATA EXPORT -->
+
+                    <rect x="300" y="345"
+                        width="400" height="60"
+                        rx="6"
+                        fill="#F0F5F1"
+                        stroke="#36745D" />
+
+                    <text x="500" y="369"
+                        class="wf-title">
+
+                        Data Export
+
+                    </text>
+
+                    <text x="500" y="389"
+                        class="wf-text">
+
+                        CSV · GeoJSON · PNG · JSON manifest
+
+                    </text>
+
+
+                    <!-- DASHBOARD -->
+
+                    <rect x="300" y="425"
+                        width="400" height="40"
+                        rx="6"
+                        fill="#173F35" />
+
+                    <text x="500" y="450"
+                        class="wf-title-light">
+
+                        Interactive GIS Dashboard
+
+                    </text>
+
+                </svg>
+
+            </div>
+
+
+            <!-- COORDINATE SYSTEMS -->
+
+            <h3 id="coordinate-systems">
+                Spatial Reference Systems
+            </h3>
+
+            <div class="table-wrapper">
+
+                <table class="metadata-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>CRS</th>
+                            <th>Coordinate System</th>
+                            <th>Application</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>EPSG:2957</td>
+
+                            <td>NAD83(CSRS) / UTM Zone 13N</td>
+
+                            <td>
+                                Forest inventory spatial processing
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>EPSG:3347</td>
+
+                            <td>
+                                NAD83 / Statistics Canada Lambert
+                            </td>
+
+                            <td>
+                                Historical disturbance and
+                                Fire 238 raster analyses
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>EPSG:4326</td>
+
+                            <td>WGS 84</td>
+
+                            <td>
+                                Web vector datasets and
+                                geographic raster bounds
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>EPSG:3857</td>
+
+                            <td>Web Mercator</td>
+
+                            <td>
+                                Web map raster visualization
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="data-note">
+                Analytical raster statistics were calculated
+                using the original 30 m and 20 m analytical
+                grids, not the resampled web display images.
+                Pixel areas represent projected grid areas.
+            </p>
+
+        </section>
+
+
+        <!-- DETAILED ANALYTICAL METHODS -->
+
+        <section id="analytical-methods">
+
+            <h2>Analytical Methods</h2>
+
+            <p>
+                The following methods document the principal
+                spatial operations and analytical parameters
+                used to produce the dashboard results.
+            </p>
+
+
+            <!-- FOREST INVENTORY -->
+
+            <h3>1. Forest Inventory Assessment</h3>
+
+            <p>
+                Forest inventory polygons were evaluated for
+                geometry validity and attribute completeness,
+                spatially integrated with the study area
+                and summarized by land cover and forest
+                species group.
+            </p>
+
+            <p>
+                Area-weighted statistics were used to
+                characterize forest height, canopy closure,
+                basal area, growing stock and other available
+                inventory attributes. Missing and invalid
+                values were excluded from the corresponding
+                metric calculations.
+            </p>
+
+            <p>
+
+                <strong>Tools:</strong>
+                QGIS and Python.
+
+                <a href="forest.html">
+                    View forest inventory results &rarr;
+                </a>
+
+            </p>
+
+
+            <!-- HISTORICAL DISTURBANCE -->
+
+            <h3>2. Historical Disturbance Analysis</h3>
+
+            <p>
+                Historical harvest and wildfire year rasters
+                were filtered to retain mapped disturbance
+                years from 2011 to 2020 and clipped to the
+                Prince Albert Timber Supply Area in
+                Google Earth Engine.
+            </p>
+
+            <p>
+                Both datasets were exported as an aligned,
+                two-band Int16 GeoTIFF using a common
+                30 m analytical grid in EPSG:3347.
+                A rasterized study area boundary and common
+                valid-data mask were subsequently applied
+                in Python.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table class="metadata-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Implementation</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Analysis period</td>
+
+                            <td>2011–2020, inclusive</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Analytical grid</td>
+
+                            <td>
+                                30 m × 30 m |
+                                0.09 ha per projected pixel
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Raster encoding</td>
+
+                            <td>
+                                2011–2020: mapped disturbance year;
+                                0: no retained mapped disturbance;
+                                −9999: NoData
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Patch delineation</td>
+
+                            <td>
+                                Connected-component labeling,
+                                separately by disturbance type
+                                and year
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Connectivity</td>
+
+                            <td>
+                                Eight-neighbor connectivity,
+                                including diagonal neighbors
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Minimum mapped patch</td>
+
+                            <td>One pixel (0.09 ha)</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Boundary assessment</td>
+
+                            <td>
+                                Binary erosion of the common
+                                analytical mask to identify
+                                boundary-touching patches
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Area calculation</td>
+
+                            <td>
+                                Disturbance pixel count multiplied
+                                by projected pixel area
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Statistical summaries</td>
+
+                            <td>
+                                Annual and overall disturbance
+                                area, patch count, mean, median,
+                                maximum patch area and
+                                boundary-touching patch count
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="data-note">
+                A mapped disturbance patch is a contiguous
+                group of same-year pixels, not necessarily
+                an individual wildfire incident or harvesting
+                operation. A zero raster value does not
+                establish that forest was undisturbed.
+            </p>
+
+            <p>
+
+                <strong>Tools:</strong>
+                Google Earth Engine, Python, GDAL,
+                OGR, OSR, NumPy and SciPy.
+
+                <a href="disturbance.html">
+                    View historical disturbance results &rarr;
+                </a>
+
+            </p>
+
+
+            <!-- 2025 WILDFIRE -->
+
+            <h3>3. 2025 Wildfire Assessment</h3>
+
+            <p>
+                National Burned Area Composite wildfire
+                perimeters were spatially integrated with
+                the Prince Albert Timber Supply Area
+                and available forest inventory coverage.
+                Areas within the study area were summarized
+                by wildfire identifier and reported cause.
+            </p>
+
+            <p>
+                Multiple mapped features sharing the same
+                wildfire identifier were aggregated for
+                incident-level summaries. Forest inventory
+                intersections were used to characterize
+                the land cover and species groups exposed
+                to mapped wildfire perimeters.
+            </p>
+
+            <p>
+
+                <strong>Tools:</strong>
+                QGIS and Python.
+
+                <a href="wildfires.html">
+                    View 2025 wildfire results &rarr;
+                </a>
+
+            </p>
+
+
+            <!-- FIRE 238 BURN SEVERITY -->
+
+            <h3>4. Fire 238 Burn Severity Assessment</h3>
+
+            <p>
+                Sentinel-2 Harmonized Surface Reflectance
+                imagery was used to evaluate spectral changes
+                between comparable summer periods before
+                and after the 2025 wildfire.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table class="metadata-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Implementation</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Pre-fire imagery</td>
+
+                            <td>
+                                July 1 – August 31, 2024
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Post-fire imagery</td>
+
+                            <td>
+                                July 1 – August 31, 2026
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Cloud screening</td>
+
+                            <td>
+                                Cloud Score+ cs_cdf ≥ 0.60
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Additional masking</td>
+
+                            <td>
+                                Sentinel-2 Scene Classification
+                                Layer filtering
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Reflectance scaling</td>
+
+                            <td>0.0001</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Compositing method</td>
+
+                            <td>
+                                Median surface reflectance
+                                for each imagery period
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Observation requirement</td>
+
+                            <td>
+                                At least two valid B8A observations
+                                in both imagery periods
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Spectral bands for NBR</td>
+
+                            <td>
+                                B8A: narrow near-infrared;
+                                B12: shortwave infrared
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Analytical resolution</td>
+
+                            <td>
+                                20 m × 20 m |
+                                0.04 ha per projected pixel
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Classification</td>
+
+                            <td>
+                                Seven dNBR classes using
+                                conventional thresholds
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- NBR AND DNBR EQUATIONS -->
+
+            <div class="methodology-note">
+
+                <h3>Spectral Index Calculations</h3>
+
+                <p>
+                    The Normalized Burn Ratio (NBR) was
+                    calculated independently for the pre-fire
+                    and post-fire median reflectance composites.
+                </p>
+
+                <p>
+
+                    <strong>
+                        NBR = (B8A − B12) / (B8A + B12)
+                    </strong>
+
+                </p>
+
+                <p>
+                    The differenced Normalized Burn Ratio
+                    was calculated as:
+                </p>
+
+                <p>
+
+                    <strong>
+                        dNBR = NBR<sub>2024</sub>
+                        − NBR<sub>2026</sub>
+                    </strong>
+
+                </p>
+
+                <p>
+                    Higher positive dNBR values indicate
+                    greater positive differences between
+                    pre-fire and post-fire NBR.
+                    Negative values indicate an increase
+                    in post-fire NBR relative to pre-fire
+                    conditions.
+                </p>
+
+            </div>
+
+
+            <!-- SEVERITY CLASSIFICATION -->
+
+            <h3>Burn Severity Classification</h3>
+
+            <div class="table-wrapper">
+
+                <table class="metadata-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Class</th>
+                            <th>Classification</th>
+                            <th>dNBR Range</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+
+                                <span style="display:inline-block;
+                                    width:14px;height:14px;
+                                    background:#006837;
+                                    margin-right:8px;
+                                    vertical-align:middle;">
+                                </span>
+
+                                1
+
+                            </td>
+
+                            <td>Strong negative change</td>
+
+                            <td>dNBR &lt; −0.25</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <span style="display:inline-block;
+                                    width:14px;height:14px;
+                                    background:#78C679;
+                                    margin-right:8px;
+                                    vertical-align:middle;">
+                                </span>
+
+                                2
+
+                            </td>
+
+                            <td>Moderate negative change</td>
+
+                            <td>−0.25 ≤ dNBR &lt; −0.10</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <span style="display:inline-block;
+                                    width:14px;height:14px;
+                                    background:#EEEEEE;
+                                    border:1px solid #CCCCCC;
+                                    margin-right:8px;
+                                    vertical-align:middle;">
+                                </span>
+
+                                3
+
+                            </td>
+
+                            <td>Low spectral change</td>
+
+                            <td>−0.10 ≤ dNBR &lt; 0.10</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <span style="display:inline-block;
+                                    width:14px;height:14px;
+                                    background:#FFFFB2;
+                                    margin-right:8px;
+                                    vertical-align:middle;">
+                                </span>
+
+                                4
+
+                            </td>
+
+                            <td>Low severity</td>
+
+                            <td>0.10 ≤ dNBR &lt; 0.27</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <span style="display:inline-block;
+                                    width:14px;height:14px;
+                                    background:#FECC5C;
+                                    margin-right:8px;
+                                    vertical-align:middle;">
+                                </span>
+
+                                5
+
+                            </td>
+
+                            <td>Moderate-low severity</td>
+
+                            <td>0.27 ≤ dNBR &lt; 0.44</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <span style="display:inline-block;
+                                    width:14px;height:14px;
+                                    background:#FD8D3C;
+                                    margin-right:8px;
+                                    vertical-align:middle;">
+                                </span>
+
+                                6
+
+                            </td>
+
+                            <td>Moderate-high severity</td>
+
+                            <td>0.44 ≤ dNBR &lt; 0.66</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <span style="display:inline-block;
+                                    width:14px;height:14px;
+                                    background:#BD0026;
+                                    margin-right:8px;
+                                    vertical-align:middle;">
+                                </span>
+
+                                7
+
+                            </td>
+
+                            <td>High severity</td>
+
+                            <td>dNBR ≥ 0.66</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="data-note">
+                These classification thresholds were implemented
+                without local field calibration. The extended
+                assessment period may capture vegetation
+                recovery and other environmental changes
+                in addition to fire-related spectral change.
+            </p>
+
+
+            <!-- FOREST INVENTORY INTEGRATION -->
+
+            <h3>Burn Severity and Forest Inventory Integration</h3>
+
+            <p>
+                The classified burn severity raster was
+                integrated with available forest inventory
+                coverage to summarize severity distribution
+                and mean dNBR across land cover classes
+                and upland forest species groups.
+            </p>
+
+            <p>
+                Inventory-covered and uncovered raster
+                areas were distinguished, and ambiguous
+                inventory assignments were evaluated
+                during spatial integration.
+            </p>
+
+            <p>
+
+                <strong>Tools:</strong>
+                Google Earth Engine, QGIS and Python.
+
+                <a href="fire238.html">
+                    View Fire 238 results &rarr;
+                </a>
+
+            </p>
+
+        </section>
+
+
+        <!-- QUALITY ASSURANCE -->
+
+        <section id="quality-assurance">
+
+            <h2>Quality Assurance</h2>
+
+            <p>
+                Geometry, attribute, raster and statistical
+                validation procedures were incorporated
+                throughout the analytical workflow.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table class="metadata-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Validation Check</th>
+                            <th>Purpose / Result</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Geometry validation</td>
+
+                            <td>
+                                Identify invalid geometries
+                                before spatial processing.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Attribute completeness</td>
+
+                            <td>
+                                Assess missing and invalid
+                                inventory attributes.
+                                Species group classification
+                                was unavailable for the
+                                analyzed treed wetlands.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>CRS and raster grid validation</td>
+
+                            <td>
+                                Verify analytical coordinate
+                                systems, raster band counts,
+                                pixel dimensions and spatial
+                                alignment before integration.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Historical raster value validation</td>
+
+                            <td>
+                                Check for unexpected disturbance
+                                values and exclude pixels outside
+                                the common analytical mask.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Disturbance patch reconciliation</td>
+
+                            <td>
+                                Confirm that the sum of labeled
+                                patch pixels equals the annual
+                                disturbance pixel count.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Boundary-touching patches</td>
+
+                            <td>
+                                Identify patches intersecting
+                                the edge of the analytical mask
+                                to support interpretation of
+                                potentially truncated patches.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Wildfire identifier validation</td>
+
+                            <td>
+                                19 mapped wildfire features
+                                reconciled to 18 unique
+                                wildfire identifiers.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Wildfire area reconciliation</td>
+
+                            <td>
+                                Aggregated and reported
+                                wildfire areas reconcile
+                                to 833,556.67 ha, with a
+                                difference of 0.00 ha
+                                at the reported precision.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Severity pixel reconciliation</td>
+
+                            <td>
+                                Seven severity classes reconcile
+                                to 1,480,078 assessed pixels,
+                                equivalent to 59,203.12 ha
+                                on the 20 m analytical grid.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Inventory integration</td>
+
+                            <td>
+                                250,538 inventory-covered pixels
+                                and 1,229,540 uncovered pixels
+                                reconcile to the assessed total.
+                                Zero ambiguous inventory
+                                assignments were recorded.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Land cover area reconciliation</td>
+
+                            <td>
+                                Land cover summaries reconcile
+                                to the inventory-covered
+                                raster area of 10,021.52 ha.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Species group area reconciliation</td>
+
+                            <td>
+                                Species group summaries reconcile
+                                to the assessed upland forest
+                                (FOR) area of 4,790.24 ha.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="data-note">
+                Numerical reconciliation establishes
+                internal consistency between analytical
+                summaries but does not independently
+                establish spatial or thematic accuracy.
+            </p>
+
+        </section>
+
+
+        <!-- LIMITATIONS AND REPRODUCIBILITY -->
+
+        <section id="limitations">
+
+            <h2>Limitations and Reproducibility</h2>
+
+            <h3>Analytical Limitations</h3>
+
+            <ul>
+
+                <li>
+                    Forest inventory coverage is incomplete,
+                    and inventory reference conditions may
+                    differ from current forest conditions.
+                    Missing and invalid attributes restrict
+                    certain inventory assessments.
+                </li>
+
+                <li>
+                    Historical disturbance estimates are
+                    influenced by raster resolution,
+                    connectivity rules, source product
+                    characteristics and boundary clipping.
+                    Mapped year rasters do not constitute
+                    complete disturbance event histories.
+                </li>
+
+                <li>
+                    Wildfire perimeter intersections indicate
+                    spatial exposure rather than confirmed
+                    damage to every forest stand within
+                    the mapped perimeter.
+                </li>
+
+                <li>
+                    The extended post-fire dNBR assessment
+                    represents spectral change between
+                    2024 and 2026. Recovery and other
+                    environmental changes may influence
+                    the results.
+                </li>
+
+                <li>
+                    Burn severity thresholds were not
+                    locally calibrated. Field validation
+                    is required before using the
+                    classifications for operational decisions.
+                </li>
+
+                <li>
+                    Disturbance and severity comparisons
+                    are descriptive and do not establish
+                    causal relationships or inherent
+                    wildfire susceptibility.
+                </li>
+
+            </ul>
+
+
+            <h3>Reproducibility</h3>
+
+            <p>
+                Spatial processing, remote sensing analysis
+                and statistical summaries were conducted
+                using QGIS, Google Earth Engine and Python.
+                Original datasets, numbered processing scripts,
+                derived spatial datasets and statistical
+                outputs were maintained separately.
+            </p>
+
+            <p>
+                Analytical scripts document the input datasets,
+                coordinate reference systems, processing
+                parameters, validation procedures and
+                output file structures.
+            </p>
+
+            <p>
+                Dashboard visualizations use exported CSV,
+                GeoJSON and classified PNG raster files.
+                A JSON spatial manifest documents raster
+                bounds, display resolutions and
+                classification colors.
+            </p>
+
+            <p>
+                <strong>Geospatial tools and libraries:</strong>
+                QGIS, Google Earth Engine, Python, GDAL,
+                OGR, OSR, NumPy and SciPy.
+            </p>
+
+            <p>
+                <strong>Web technologies:</strong>
+                HTML, CSS, JavaScript, Leaflet,
+                Chart.js and Papa Parse.
+            </p>
+
+            <a href="index.html"
+                class="overview-button">
+
+                Return to Project Overview &rarr;
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>Oluwaseyi Ezekiel | 2026</p>
+
+        <p>Independent Geospatial Portfolio Project</p>
+
+    </footer>
+
+</body>
+
+</html>

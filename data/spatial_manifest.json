@@ -1,0 +1,262 @@
+{
+  "crs": "EPSG:4326 vector coordinates; EPSG:3857 raster images; Leaflet bounds expressed in latitude/longitude",
+  "vectors": {
+    "tsa": "data/spatial/tsa.geojson",
+    "province": "data/spatial/saskatchewan.geojson",
+    "ecoregions": "data/spatial/ecoregions.geojson",
+    "fri": "data/spatial/fri_coverage.geojson",
+    "fire238": "data/spatial/fire238_boundary.geojson",
+    "nbac": "data/spatial/wildfires_2025.geojson"
+  },
+  "rasters": {
+    "burn_severity": {
+      "url": "data/spatial/burn_severity.png",
+      "bounds": [
+        [
+          54.742262759933006,
+          -107.58860578601025
+        ],
+        [
+          55.19382277534887,
+          -106.71297296281475
+        ]
+      ],
+      "native_pixel_m": 20.0,
+      "display_pixel_m_epsg3857": 35,
+      "source": "fire238_severity_2024_2026_masked.tif",
+      "width": 2785,
+      "height": 2502,
+      "classes": [
+        {
+          "value": 1,
+          "label": "Strong negative change",
+          "color": "#006837",
+          "source_pixels": 751,
+          "area_ha": 30.04
+        },
+        {
+          "value": 2,
+          "label": "Moderate negative change",
+          "color": "#78C679",
+          "source_pixels": 6876,
+          "area_ha": 275.04
+        },
+        {
+          "value": 3,
+          "label": "Low spectral change",
+          "color": "#EEEEEE",
+          "source_pixels": 75178,
+          "area_ha": 3007.12
+        },
+        {
+          "value": 4,
+          "label": "Low severity",
+          "color": "#FFFFB2",
+          "source_pixels": 142772,
+          "area_ha": 5710.88
+        },
+        {
+          "value": 5,
+          "label": "Moderate-low severity",
+          "color": "#FECC5C",
+          "source_pixels": 273563,
+          "area_ha": 10942.52
+        },
+        {
+          "value": 6,
+          "label": "Moderate-high severity",
+          "color": "#FD8D3C",
+          "source_pixels": 497624,
+          "area_ha": 19904.96
+        },
+        {
+          "value": 7,
+          "label": "High severity",
+          "color": "#BD0026",
+          "source_pixels": 483314,
+          "area_ha": 19332.56
+        }
+      ]
+    },
+    "harvest": {
+      "url": "data/spatial/harvest.png",
+      "bounds": [
+        [
+          53.05991869858396,
+          -108.83839975109134
+        ],
+        [
+          55.56122349483144,
+          -103.43557230628291
+        ]
+      ],
+      "native_pixel_m": 30.0,
+      "display_pixel_m_epsg3857": 70,
+      "source": "prince_albert_harvest_2011_2020_masked.tif",
+      "width": 8592,
+      "height": 6821,
+      "classes": [
+        {
+          "value": 2011,
+          "label": "2011",
+          "color": "#78B77C",
+          "source_pixels": 43888,
+          "area_ha": 3949.92
+        },
+        {
+          "value": 2012,
+          "label": "2012",
+          "color": "#6CAD72",
+          "source_pixels": 59443,
+          "area_ha": 5349.87
+        },
+        {
+          "value": 2013,
+          "label": "2013",
+          "color": "#60A268",
+          "source_pixels": 83340,
+          "area_ha": 7500.6
+        },
+        {
+          "value": 2014,
+          "label": "2014",
+          "color": "#54985E",
+          "source_pixels": 81245,
+          "area_ha": 7312.05
+        },
+        {
+          "value": 2015,
+          "label": "2015",
+          "color": "#488D54",
+          "source_pixels": 95834,
+          "area_ha": 8625.06
+        },
+        {
+          "value": 2016,
+          "label": "2016",
+          "color": "#3C834A",
+          "source_pixels": 96280,
+          "area_ha": 8665.2
+        },
+        {
+          "value": 2017,
+          "label": "2017",
+          "color": "#307840",
+          "source_pixels": 92328,
+          "area_ha": 8309.52
+        },
+        {
+          "value": 2018,
+          "label": "2018",
+          "color": "#246E36",
+          "source_pixels": 99226,
+          "area_ha": 8930.34
+        },
+        {
+          "value": 2019,
+          "label": "2019",
+          "color": "#18632C",
+          "source_pixels": 91828,
+          "area_ha": 8264.52
+        },
+        {
+          "value": 2020,
+          "label": "2020",
+          "color": "#0C5822",
+          "source_pixels": 97145,
+          "area_ha": 8743.05
+        }
+      ]
+    },
+    "wildfire": {
+      "url": "data/spatial/wildfire.png",
+      "bounds": [
+        [
+          53.05991869858396,
+          -108.83839975109134
+        ],
+        [
+          55.56122349483144,
+          -103.43557230628291
+        ]
+      ],
+      "native_pixel_m": 30.0,
+      "display_pixel_m_epsg3857": 70,
+      "source": "prince_albert_wildfire_2011_2020_masked.tif",
+      "width": 8592,
+      "height": 6821,
+      "classes": [
+        {
+          "value": 2011,
+          "label": "2011",
+          "color": "#F3BD82",
+          "source_pixels": 1946,
+          "area_ha": 175.14
+        },
+        {
+          "value": 2012,
+          "label": "2012",
+          "color": "#EEAB68",
+          "source_pixels": 2241,
+          "area_ha": 201.69
+        },
+        {
+          "value": 2013,
+          "label": "2013",
+          "color": "#E99950",
+          "source_pixels": 1916,
+          "area_ha": 172.44
+        },
+        {
+          "value": 2014,
+          "label": "2014",
+          "color": "#E38639",
+          "source_pixels": 2996,
+          "area_ha": 269.64
+        },
+        {
+          "value": 2015,
+          "label": "2015",
+          "color": "#D9752C",
+          "source_pixels": 1402441,
+          "area_ha": 126219.69
+        },
+        {
+          "value": 2016,
+          "label": "2016",
+          "color": "#CA6426",
+          "source_pixels": 41279,
+          "area_ha": 3715.11
+        },
+        {
+          "value": 2017,
+          "label": "2017",
+          "color": "#BA5320",
+          "source_pixels": 1015,
+          "area_ha": 91.35
+        },
+        {
+          "value": 2018,
+          "label": "2018",
+          "color": "#A9421A",
+          "source_pixels": 18136,
+          "area_ha": 1632.24
+        },
+        {
+          "value": 2019,
+          "label": "2019",
+          "color": "#983114",
+          "source_pixels": 110,
+          "area_ha": 9.9
+        },
+        {
+          "value": 2020,
+          "label": "2020",
+          "color": "#87200E",
+          "source_pixels": 86,
+          "area_ha": 7.74
+        }
+      ]
+    }
+  }
+}

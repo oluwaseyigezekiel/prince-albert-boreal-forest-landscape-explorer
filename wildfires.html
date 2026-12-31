@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>2025 Wildfire Analysis | Prince Albert Forest Landscape Explorer</title>
+
+    <title>Prince Albert | Forest Landscape Explorer</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0" defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+    <script src="wildfires.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+
+    <header>
+
+        <h1>Prince Albert Forest Landscape Explorer</h1>
+
+        <div class="header-meta">
+
+            <p>Saskatchewan, Canada</p>
+
+            <p class="project-author">
+                By Oluwaseyi Ezekiel &middot; 2026
+            </p>
+
+        </div>
+
+        <nav>
+
+            <a href="index.html">Overview</a>
+
+            <a href="forest.html">Forest Inventory</a>
+
+            <a href="disturbance.html">Historical Disturbance</a>
+
+            <a href="wildfires.html" aria-current="page">
+                2025 Wildfires
+            </a>
+
+            <a href="fire238.html">Fire 238</a>
+
+            <a href="methodology.html">
+                Maps &amp; Methodology
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section id="wildfire-overview">
+
+            <h2>2025 Wildfire Assessment</h2>
+
+            <p class="overview-lead">
+                Assessing wildfire extent, spatial distribution
+                and exposure of inventoried forest resources
+                within the Prince Albert Timber Supply Area.
+            </p>
+
+            <p>
+                Using spatial overlay analysis, this assessment
+                examines individual wildfire characteristics,
+                reported ignition causes and the distribution
+                of affected land cover and forest species groups.
+                Forest inventory overlap establishes the spatial
+                scope of forest-specific interpretations.
+            </p>
+
+            <div class="section-navigation" role="navigation" aria-label="Wildfire analysis sections">
+
+                <strong>Explore this page</strong>
+
+                <div class="section-links">
+
+                    <a href="#wildfire-indicators">
+                        Key Statistics
+                    </a>
+
+                    <a href="#wildfire-extent">
+                        Wildfire Extent
+                    </a>
+
+                    <a href="#individual-wildfires">
+                        Individual Wildfires
+                    </a>
+
+                    <a href="#inventory-overlap">
+                        Inventory Overlap
+                    </a>
+
+                    <a href="#affected-land-cover">
+                        Affected Land Cover
+                    </a>
+
+                    <a href="#forest-composition">
+                        Forest Composition
+                    </a>
+
+                    <a href="#spatial-patterns">
+                        Spatial Patterns
+                    </a>
+
+                    <a href="#management-implications">
+                        Management Implications
+                    </a>
+
+                    <a href="#data-sources">
+                        Analytical Considerations
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WILDFIRE KEY INDICATORS -->
+
+        <section id="wildfire-indicators">
+
+            <h2>2025 Wildfires at a Glance</h2>
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value" id="wildfire-total-area">—</div>
+
+                    <div class="kpi-label">
+                        Total mapped wildfire area (ha)
+                    </div>
+
+                </div>
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value" id="wildfire-tsa-percent">—</div>
+
+                    <div class="kpi-label">
+                        Proportion of TSA affected
+                    </div>
+
+                </div>
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value" id="wildfire-unique-count">—</div>
+
+                    <div class="kpi-label">
+                        Unique wildfire IDs
+                    </div>
+
+                </div>
+
+                <div class="kpi-card">
+
+                    <div class="kpi-value" id="wildfire-fri-area">—</div>
+
+                    <div class="kpi-label">
+                        Burned area overlapping FRI (ha)
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="data-note">
+                Areas are restricted to the Prince Albert
+                Timber Supply Area. Multiple mapped features
+                may share the same wildfire ID.
+            </p>
+
+        </section>
+
+
+        <!-- WILDFIRE EXTENT -->
+
+        <section id="wildfire-extent">
+
+            <h2>Wildfire Extent and Landscape Coverage</h2>
+
+            <div class="wildfire-extent-grid">
+
+                <div class="chart-card">
+
+                    <h3>Proportion of Timber Supply Area Affected</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="wildfireExtentChart" role="img"
+                            aria-label="Proportion of the Timber Supply Area affected by mapped wildfires">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+                <div class="wildfire-extent-interpretation">
+
+                    <h3>Landscape Interpretation</h3>
+
+                    <p id="wildfire-extent-insight"></p>
+
+                    <hr>
+
+                    <h4>Analytical Limitation</h4>
+
+                    <p>
+                        Wildfire boundaries indicate mapped
+                        disturbance extent, not uniform
+                        burn severity or vegetation mortality.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INDIVIDUAL WILDFIRE ANALYSIS -->
+
+        <section id="individual-wildfires">
+
+            <h2>Individual Wildfire Characteristics</h2>
+
+            <div class="chart-card">
+
+                <h3>Five Largest Wildfires by Area within the TSA</h3>
+
+                <div class="wildfire-cause-legend">
+
+                    <span>
+                        <i style="background: #BF692F;"></i>
+                        Human-caused
+                    </span>
+
+                    <span>
+                        <i style="background: #36745D;"></i>
+                        Natural
+                    </span>
+
+                </div>
+
+                <div class="chart-container wildfire-ranking-chart">
+
+                    <canvas id="wildfireRankingChart" role="img"
+                        aria-label="Five largest wildfires by mapped area within the Timber Supply Area">
+                    </canvas>
+
+                </div>
+
+                <p class="data-note">
+                    Features sharing a wildfire ID are aggregated.
+                    All wildfire records are retained in the
+                    subsequent analyses.
+                </p>
+
+            </div>
+
+            <div class="methodology-note">
+
+                <strong>Disturbance interpretation:</strong>
+
+                <p id="wildfire-ranking-insight"></p>
+
+            </div>
+
+
+            <!-- REPORTED IGNITION CAUSES -->
+
+            <div class="wildfire-cause-grid">
+
+                <div class="chart-card">
+
+                    <h3>Wildfire Frequency by Reported Cause</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="wildfireCauseCountChart" role="img"
+                            aria-label="Number of unique wildfires by reported cause">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-card">
+
+                    <h3>Wildfire Area by Reported Cause</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="wildfireCauseAreaChart" role="img"
+                            aria-label="Mapped wildfire area by reported cause">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="methodology-note">
+
+                <strong>Cause interpretation:</strong>
+
+                <p id="wildfire-cause-insight"></p>
+
+            </div>
+
+
+            <!-- INDIVIDUAL WILDFIRE RECORDS -->
+
+            <div class="chart-card">
+
+                <h3>Individual Wildfire Records</h3>
+
+                <div class="table-wrapper">
+
+                    <table id="wildfireRecordsTable">
+
+                        <thead>
+
+                            <tr>
+                                <th>Fire ID</th>
+                                <th>Reported Cause</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Area within TSA (ha)</th>
+                                <th>FRI Overlap (ha)</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="data-note">
+                    Dates and ignition causes are based on
+                    the source wildfire records.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOREST RESOURCE INVENTORY OVERLAP -->
+
+        <section id="inventory-overlap">
+
+            <h2>Wildfire and Forest Resource Inventory Overlap</h2>
+
+            <p>
+                Spatial intersection of wildfire boundaries
+                and FRI coverage establishes the extent
+                of affected inventoried forest resources.
+            </p>
+
+            <div class="chart-grid">
+
+                <div class="chart-card">
+
+                    <h3>Forest Inventory Area Affected by Wildfire</h3>
+
+                    <div class="overlap-value" id="fri-burned-percentage">—</div>
+
+                    <div class="overlap-bar">
+
+                        <div id="fri-burned-bar" class="overlap-burned">
+                        </div>
+
+                    </div>
+
+                    <p id="fri-burned-description"></p>
+
+                    <div class="wildfire-cause-legend">
+
+                        <span>
+                            <i style="background: #BF692F;"></i>
+                            Within wildfire boundaries
+                        </span>
+
+                        <span>
+                            <i style="background: #DCE5DF;"></i>
+                            Outside wildfire boundaries
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-card">
+
+                    <h3>Wildfire Area Covered by Forest Inventory</h3>
+
+                    <div class="overlap-value" id="fire-inventory-percentage">—</div>
+
+                    <div class="overlap-bar">
+
+                        <div id="fire-inventory-bar" class="overlap-inventory">
+                        </div>
+
+                    </div>
+
+                    <p id="fire-inventory-description"></p>
+
+                    <div class="wildfire-cause-legend">
+
+                        <span>
+                            <i style="background: #36745D;"></i>
+                            Within FRI coverage
+                        </span>
+
+                        <span>
+                            <i style="background: #DCE5DF;"></i>
+                            Outside FRI coverage
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="methodology-note">
+
+                <strong>Inventory coverage implications:</strong>
+
+                <p id="wildfire-overlap-insight"></p>
+
+            </div>
+
+            <p class="data-note">
+                Areas outside FRI coverage are not necessarily
+                non-forested. Subsequent forest composition
+                analyses apply only to wildfire areas
+                intersecting the available inventory.
+            </p>
+
+        </section>
+
+
+        <!-- WILDFIRE-AFFECTED LAND COVER -->
+
+        <section id="affected-land-cover">
+
+            <h2>Wildfire-Affected Land Cover Composition</h2>
+
+            <p>
+                Comparing affected land cover area with
+                baseline inventory area reveals differences
+                in proportional wildfire exposure.
+            </p>
+
+            <div class="chart-card">
+
+                <h3>Wildfire Disturbance by Land Cover Class</h3>
+
+                <div class="metric-control">
+
+                    <label for="wildfireLandCoverMetric">
+                        <strong>Select a metric:</strong>
+                    </label>
+
+                    <select id="wildfireLandCoverMetric">
+
+                        <option value="burned_overlap_ha">
+                            Affected area (ha)
+                        </option>
+
+                        <option value="pct_of_burned_inventory">
+                            Share of affected inventory (%)
+                        </option>
+
+                        <option value="pct_of_baseline_class_affected">
+                            Baseline class affected (%)
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="chart-container wildfire-land-cover-chart">
+
+                    <canvas id="wildfireLandCoverChart" role="img" aria-label="Wildfire exposure by land cover class">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+            <div class="methodology-note">
+
+                <strong>Land cover interpretation:</strong>
+
+                <p id="wildfire-land-cover-insight"></p>
+
+            </div>
+
+            <div class="chart-card">
+
+                <h3>Land Cover Disturbance Summary</h3>
+
+                <div class="table-wrapper">
+
+                    <table id="wildfireLandCoverTable">
+
+                        <thead>
+
+                            <tr>
+                                <th>Land Cover Class</th>
+                                <th>Baseline Area (ha)</th>
+                                <th>Affected Area (ha)</th>
+                                <th>Share of Affected Area (%)</th>
+                                <th>Baseline Class Affected (%)</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WILDFIRE-AFFECTED FOREST COMPOSITION -->
+
+        <section id="forest-composition">
+
+            <h2>Wildfire-Affected Forest Composition</h2>
+
+            <p>
+                Baseline upland forest composition is compared
+                with the composition of inventoried forest
+                stands intersecting 2025 wildfire boundaries.
+            </p>
+
+            <div class="wildfire-cause-grid">
+
+                <div class="chart-card">
+
+                    <h3>Baseline and Affected Forest Composition</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="wildfireSpeciesCompositionChart" role="img"
+                            aria-label="Comparison of baseline and wildfire-affected forest composition">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-card">
+
+                    <h3>Proportion of Each Species Group Affected</h3>
+
+                    <div class="chart-container forest-chart">
+
+                        <canvas id="wildfireSpeciesExposureChart" role="img"
+                            aria-label="Proportional wildfire exposure by forest species group">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="methodology-note">
+
+                <strong>Forest composition interpretation:</strong>
+
+                <p id="wildfire-species-insight"></p>
+
+            </div>
+
+            <div class="chart-card">
+
+                <h3>Forest Species Group Disturbance Summary</h3>
+
+                <div class="table-wrapper">
+
+                    <table id="wildfireSpeciesTable">
+
+                        <thead>
+
+                            <tr>
+                                <th>Species Group</th>
+                                <th>Baseline Area (ha)</th>
+                                <th>Affected Area (ha)</th>
+                                <th>Share of Affected Forest (%)</th>
+                                <th>Baseline Group Affected (%)</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <p class="data-note">
+                Differences in wildfire exposure do not establish
+                inherent species group susceptibility. Spatial
+                distribution, weather, fuels and fire behaviour
+                may influence the observed patterns.
+            </p>
+
+        </section>
+
+
+        <!-- SPATIAL DISTRIBUTION OF WILDFIRES -->
+
+        <section id="spatial-patterns">
+
+            <h2>Spatial Distribution of 2025 Wildfires</h2>
+
+            <p>
+                Explore individual wildfire boundaries,
+                reported ignition causes and their relationship
+                with available forest inventory coverage.
+            </p>
+
+            <div class="chart-card">
+
+                <div class="wildfire-map-toolbar">
+
+                    <div class="chart-controls">
+
+                        <label for="wildfireMapSelector">
+                            Explore wildfire:
+                        </label>
+
+                        <select id="wildfireMapSelector">
+
+                            <option value="all">
+                                All wildfires
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button id="resetWildfireMap" class="map-reset-button" type="button">
+
+                        Reset map extent
+
+                    </button>
+
+                </div>
+
+                <div id="wildfireMap" aria-label="Interactive map of 2025 wildfire boundaries">
+                </div>
+
+                <p class="data-note">
+                    Select a wildfire or click its mapped
+                    boundary to explore associated statistics.
+                </p>
+
+            </div>
+
+            <div class="methodology-note">
+
+                <strong>Spatial interpretation:</strong>
+
+                <p id="wildfire-spatial-insight"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MANAGEMENT IMPLICATIONS -->
+
+        <section id="management-implications">
+
+            <h2>Forest Management Implications</h2>
+
+            <ul>
+
+                <li>
+                    <strong>Post-fire monitoring:</strong>
+                    Prioritize extensively affected landscapes,
+                    including Fire 273, for further recovery
+                    and regeneration assessments.
+                </li>
+
+                <li>
+                    <strong>Softwood regeneration:</strong>
+                    Softwood stands represent 52.96% of affected
+                    upland forest area, compared with 16.48%
+                    of baseline upland forest composition.
+                    This supports targeted regeneration monitoring.
+                </li>
+
+                <li>
+                    <strong>Inventory updates:</strong>
+                    Supplement incomplete FRI coverage with
+                    remote sensing and field assessments
+                    to improve post-fire resource information.
+                </li>
+
+                <li>
+                    <strong>Wildfire preparedness:</strong>
+                    Investigate reported human ignition patterns
+                    to inform targeted prevention initiatives.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- DATA SOURCES AND LIMITATIONS -->
+
+        <section id="data-sources">
+
+            <h2>Analytical Considerations</h2>
+
+            <ul>
+
+                <li>
+                    Wildfire perimeter overlap indicates spatial
+                    exposure rather than confirmed vegetation
+                    mortality or ecological damage.
+                </li>
+
+                <li>
+                    Available forest inventory covers only
+                    3.97% of the mapped wildfire area, limiting
+                    forest-specific interpretations.
+                </li>
+
+                <li>
+                    Inventory reference conditions may differ
+                    from actual pre-fire forest conditions.
+                </li>
+
+                <li>
+                    Reported ignition causes and differences
+                    in species group exposure do not establish
+                    causal relationships or inherent wildfire
+                    susceptibility.
+                </li>
+
+            </ul>
+
+            <p>
+                <a href="methodology.html#data-sources">
+                    View data sources, analytical methods
+                    and quality assurance &rarr;
+                </a>
+            </p>
+
+        </section>
+
+
+        <!-- TRANSITION TO FIRE 238 -->
+
+        <section class="next-analysis">
+
+            <h2>From Wildfire Extent to Burn Severity</h2>
+
+            <p>
+                Wildfire boundaries establish disturbance extent.
+                The Fire 238 case study integrates satellite-derived
+                burn severity with forest inventory attributes
+                to examine spatial variations in disturbance
+                severity.
+            </p>
+
+            <a href="fire238.html" class="next-analysis-button">
+
+                Explore Fire 238 Case Study &rarr;
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>Oluwaseyi Ezekiel | 2026</p>
+
+        <p>Independent Geospatial Portfolio Project</p>
+
+    </footer>
+
+</body>
+
+</html>

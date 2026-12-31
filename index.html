@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prince Albert | Forest Landscape Explorer</title>
+    
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Custom dashboard CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer>
+    </script>
+
+    <!-- Custom dashboard JavaScript -->
+    <script src="app.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         HEADER AND NAVIGATION
+         ========================================== -->
+
+    <header>
+
+        <h1>Prince Albert Forest Landscape Explorer</h1>
+
+        <div class="header-meta">
+
+            <p>Saskatchewan, Canada</p>
+
+            <p class="project-author">
+                By Oluwaseyi Ezekiel &middot; 2026
+            </p>
+
+        </div>
+
+        <nav>
+
+            <a href="index.html" aria-current="page">Overview</a>
+
+            <a href="forest.html">Forest Inventory</a>
+
+            <a href="disturbance.html">Historical Disturbance</a>
+
+            <a href="wildfires.html">2025 Wildfires</a>
+
+            <a href="fire238.html">Fire 238</a>
+
+            <a href="methodology.html">Maps &amp; Methodology</a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- ==========================================
+             PROJECT BACKGROUND AND OBJECTIVES
+             ========================================== -->
+
+        <section id="overview">
+
+            <h2>Forest Resources, Disturbance and Post-Fire Monitoring</h2>
+
+            <p class="overview-lead">
+                A geospatial assessment of forest resources,
+                disturbance patterns and wildfire severity
+                in Saskatchewan's boreal forest.
+            </p>
+
+            <p>
+                Saskatchewan's boreal forests support timber
+                production, biodiversity, wildlife habitat,
+                carbon storage and important hydrological
+                processes. Natural disturbances, particularly
+                wildfire, alongside timber harvesting,
+                continually influence forest composition,
+                structure and landscape conditions.
+            </p>
+
+            <p>
+                Understanding the distribution of forest
+                resources and the extent and severity of
+                landscape disturbances is important for
+                sustainable forest management, conservation
+                planning and post-fire monitoring.
+            </p>
+
+            <p>
+                This independent geospatial study examines
+                the Prince Albert Timber Supply Area through
+                four complementary analytical objectives:
+            </p>
+
+            <ol>
+
+                <li>
+                    Characterize forest composition, structure
+                    and growing stock using Forest Resource
+                    Inventory data.
+                </li>
+
+                <li>
+                    Quantify historical timber harvesting
+                    and wildfire disturbance patterns
+                    between 2011 and 2020.
+                </li>
+
+                <li>
+                    Assess the spatial extent of the 2025
+                    wildfires and their overlap with
+                    inventoried forest resources.
+                </li>
+
+                <li>
+                    Evaluate satellite-derived burn severity
+                    and its variation across land cover and
+                    forest species groups within Fire 238.
+                </li>
+
+            </ol>
+
+            <p>
+                The study integrates spatial data processing,
+                statistical analysis and interactive mapping
+                to support forest resource assessment,
+                landscape management and the identification
+                of priorities for post-fire field assessment
+                and monitoring.
+            </p>
+
+            <p>
+                <strong>Tools and technologies:</strong>
+                QGIS, Python, Google Earth Engine, Leaflet,
+                Chart.js and JavaScript.
+            </p>
+
+            <a href="methodology.html">
+                View data sources and analytical methodology &rarr;
+            </a>
+
+        </section>
+
+
+        <!-- ==========================================
+             HEADLINE STATISTICS
+             ========================================== -->
+
+        <section id="indicators">
+
+            <h2>Landscape at a Glance</h2>
+
+            <div id="kpi-container" class="kpi-grid">
+
+                <a class="kpi-card" href="#interactive-map">
+
+                    <div class="kpi-value">
+                        3.27M ha
+                    </div>
+
+                    <div class="kpi-label">
+                        Prince Albert Timber Supply Area
+                    </div>
+
+                </a>
+
+
+                <a class="kpi-card" href="forest.html">
+
+                    <div class="kpi-value">
+                        630,640 ha
+                    </div>
+
+                    <div class="kpi-label">
+                        Available forest inventory coverage
+                    </div>
+
+                </a>
+
+
+                <a class="kpi-card" href="disturbance.html">
+
+                    <div class="kpi-value">
+                        132,495 ha
+                    </div>
+
+                    <div class="kpi-label">
+                        Historical wildfire area (2011–2020)
+                    </div>
+
+                </a>
+
+
+                <a class="kpi-card" href="wildfires.html">
+
+                    <div class="kpi-value">
+                        25.47%
+                    </div>
+
+                    <div class="kpi-label">
+                        2025 wildfire extent (% of TSA)
+                    </div>
+
+                </a>
+
+
+                <a class="kpi-card" href="fire238.html">
+
+                    <div class="kpi-value">
+                        66.28%
+                    </div>
+
+                    <div class="kpi-label">
+                        Fire 238: moderate-high and high severity
+                    </div>
+
+                </a>
+
+            </div>
+
+            <p class="data-note">
+                Historical wildfire area is raster-derived.
+                The 2025 wildfire percentage refers to the
+                Timber Supply Area, while burn severity
+                refers to the assessed Fire 238 area.
+                Forest inventory coverage represents the
+                available inventory extent rather than
+                total forested area.
+            </p>
+
+        </section>
+
+
+        <!-- ==========================================
+             INTERACTIVE LANDSCAPE MAP
+             ========================================== -->
+
+        <section id="interactive-map">
+
+            <h2>Explore the Landscape</h2>
+
+            <p class="map-intro">
+                Explore the spatial relationships between
+                the study area, boreal ecoregions, forest
+                inventory coverage and landscape disturbances.
+            </p>
+
+            <div class="overview-layout">
+
+                <!-- Leaflet map -->
+
+                <div class="map-container">
+
+                    <div id="map" aria-label="Interactive map of the Prince Albert forest landscape">
+                    </div>
+
+                </div>
+
+
+                <!-- Map insights and instructions -->
+
+                <aside class="insight-panel">
+
+                    <h3>Key Findings</h3>
+
+                    <p>
+                        <strong>Forest composition:</strong>
+                        Mixedwood species groups account for
+                        approximately 51% of the analyzed
+                        forest species-group area.
+                    </p>
+
+                    <p>
+                        <strong>Historical disturbance:</strong>
+                        Mapped wildfire area was approximately
+                        1.75 times the mapped harvest area
+                        between 2011 and 2020.
+                    </p>
+
+                    <p>
+                        <strong>2025 wildfires:</strong>
+                        Approximately 33,064 ha of available
+                        forest inventory coverage overlapped
+                        mapped wildfire perimeters.
+                    </p>
+
+                    <p>
+                        <strong>Fire 238:</strong>
+                        Treed wetlands recorded the highest
+                        proportion of moderate-high and high
+                        severity among the assessed land
+                        cover classes.
+                    </p>
+
+                    <p class="data-note">
+                        Inventory-based findings apply only
+                        to areas with available inventory
+                        data.
+                    </p>
+
+
+                    <div class="map-guide">
+
+                        <h3>Using the Map</h3>
+
+                        <p>
+                            <strong>Layers:</strong>
+                            Toggle datasets and basemaps.
+                        </p>
+
+                        <p>
+                            <strong>Explore:</strong>
+                            Zoom and pan to examine spatial
+                            patterns.
+                        </p>
+
+                        <p>
+                            <strong>Reset:</strong>
+                            Return to the study area extent
+                            using the home button.
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             DETAILED ANALYSIS PAGES
+             ========================================== -->
+
+        <section id="explore">
+
+            <h2>Explore the Analysis</h2>
+
+            <div class="topic-grid">
+
+                <a class="topic-card" href="forest.html">
+
+                    <h3>Forest Inventory</h3>
+
+                    <p>
+                        Inventory coverage, forest composition,
+                        stand characteristics, growing stock
+                        and data quality.
+                    </p>
+
+                    <span>
+                        Explore forest inventory &rarr;
+                    </span>
+
+                </a>
+
+
+                <a class="topic-card" href="disturbance.html">
+
+                    <h3>Historical Disturbance</h3>
+
+                    <p>
+                        Harvest and wildfire extent, temporal
+                        trends and disturbance patch patterns
+                        from 2011 to 2020.
+                    </p>
+
+                    <span>
+                        Explore disturbance patterns &rarr;
+                    </span>
+
+                </a>
+
+
+                <a class="topic-card" href="wildfires.html">
+
+                    <h3>2025 Wildfires</h3>
+
+                    <p>
+                        Wildfire extent, reported causes and
+                        exposure of inventoried forest resources.
+                    </p>
+
+                    <span>
+                        Explore wildfire exposure &rarr;
+                    </span>
+
+                </a>
+
+
+                <a class="topic-card" href="fire238.html">
+
+                    <h3>Fire 238 Case Study</h3>
+
+                    <p>
+                        Satellite-derived burn severity and
+                        its variation across land cover
+                        and forest species groups.
+                    </p>
+
+                    <span>
+                        Explore burn severity &rarr;
+                    </span>
+
+                </a>
+
+
+                <a class="topic-card" href="methodology.html">
+
+                    <h3>Maps &amp; Methodology</h3>
+
+                    <p>
+                        Interactive spatial datasets, data sources,
+                        analytical workflow, quality assurance
+                        and study limitations.
+                    </p>
+
+                    <span>
+                        View technical documentation &rarr;
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+
+    <footer>
+
+        <p>Oluwaseyi Ezekiel | 2026</p>
+
+        <p>Independent Geospatial Portfolio Project</p>
+
+    </footer>
+
+</body>
+
+</html>

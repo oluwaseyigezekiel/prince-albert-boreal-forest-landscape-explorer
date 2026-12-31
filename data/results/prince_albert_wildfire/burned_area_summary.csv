@@ -1,0 +1,10 @@
+indicator,value
+year,2025
+fire_features,19
+tsa_area_ha,3272349.43
+burned_area_ha,833556.67
+tsa_burned_pct,25.47
+fri_coverage_ha,630640.32
+burned_fri_area_ha,33064.09
+fri_burned_pct,5.24
+fire_inventory_overlap_pct,3.97

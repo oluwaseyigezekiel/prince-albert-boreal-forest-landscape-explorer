@@ -1,0 +1,20 @@
+fire_id,cause,prescribed,start_date,end_date,original_fire_size_ha,area_inside_tsa_ha,fri_overlap_ha
+273.0,Human,None,"PyQt6.QtCore.QDate(2025, 5, 7)","PyQt6.QtCore.QDate(2025, 9, 23)",631968.116537,568934.14,22580.21
+238.0,Natural,None,"PyQt6.QtCore.QDate(2025, 6, 3)","PyQt6.QtCore.QDate(2025, 10, 24)",250644.53315,61492.01,10409.05
+798.0,Natural,None,"PyQt6.QtCore.QDate(2025, 10, 11)","PyQt6.QtCore.QDate(2025, 10, 20)",55.0654231271,55.07,55.07
+772.0,Natural,None,"PyQt6.QtCore.QDate(2025, 5, 18)","PyQt6.QtCore.QDate(2025, 5, 24)",17.5647203667,17.56,17.56
+782.0,Natural,None,"PyQt6.QtCore.QDate(2025, 7, 5)","PyQt6.QtCore.QDate(2025, 7, 15)",1.66126447061,1.66,1.66
+770.0,Natural,None,"PyQt6.QtCore.QDate(2025, 6, 3)","PyQt6.QtCore.QDate(2025, 6, 13)",0.536101718283,0.54,0.54
+304.0,Natural,None,"PyQt6.QtCore.QDate(2025, 8, 3)","PyQt6.QtCore.QDate(2025, 8, 13)",8.60480476982,8.42,0.0
+315.0,Natural,None,"PyQt6.QtCore.QDate(2025, 6, 29)","PyQt6.QtCore.QDate(2025, 9, 23)",10466.2767111,22.47,0.0
+315.0,Natural,None,"PyQt6.QtCore.QDate(2025, 6, 29)","PyQt6.QtCore.QDate(2025, 9, 23)",63487.4201174,63487.22,0.0
+316.0,Natural,None,"PyQt6.QtCore.QDate(2025, 7, 18)","PyQt6.QtCore.QDate(2025, 8, 31)",9797.2705132,467.67,0.0
+428.0,Human,None,"PyQt6.QtCore.QDate(2025, 5, 21)","PyQt6.QtCore.QDate(2025, 9, 11)",180522.934763,45865.91,0.0
+605.0,Natural,None,"PyQt6.QtCore.QDate(2025, 6, 30)","PyQt6.QtCore.QDate(2025, 9, 26)",93148.0204834,93148.02,0.0
+717.0,Human,None,"PyQt6.QtCore.QDate(2025, 4, 24)","PyQt6.QtCore.QDate(2025, 4, 24)",0.775021776255,0.78,0.0
+726.0,Human,None,"PyQt6.QtCore.QDate(2025, 4, 25)","PyQt6.QtCore.QDate(2025, 4, 29)",21.5038532281,21.5,0.0
+735.0,Human,None,"PyQt6.QtCore.QDate(2025, 5, 4)","PyQt6.QtCore.QDate(2025, 5, 6)",1.85216624991,1.85,0.0
+761.0,Human,None,"PyQt6.QtCore.QDate(2025, 5, 24)","PyQt6.QtCore.QDate(2025, 5, 26)",0.0450776818614,0.05,0.0
+773.0,Natural,None,"PyQt6.QtCore.QDate(2025, 5, 14)","PyQt6.QtCore.QDate(2025, 5, 18)",0.686426078857,0.69,0.0
+774.0,Human,None,"PyQt6.QtCore.QDate(2025, 6, 7)","PyQt6.QtCore.QDate(2025, 6, 10)",1.317397676,1.32,0.0
+784.0,Human,None,"PyQt6.QtCore.QDate(2025, 7, 8)","PyQt6.QtCore.QDate(2025, 8, 13)",29.7859167948,29.79,0.0
