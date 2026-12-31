@@ -1,6 +1,6 @@
 /* =====================================================
    HISTORICAL FOREST DISTURBANCE
-   Prince Albert Forest Landscape Explorer
+   Prince Albert Boreal Forest Landscape Explorer
    Oluwaseyi Ezekiel | 2026
    ===================================================== */
 
