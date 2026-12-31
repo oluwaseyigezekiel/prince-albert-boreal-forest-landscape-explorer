@@ -1,22 +1,114 @@
-# Prince Albert TSA — dashboard data package
 
-Prepared from the user's validated December 2026 Saskatchewan forest landscape project exports. Original inputs are unchanged.
+# Prince Albert Boreal Forest Landscape Explorer
 
-## Contents
-- `data/spatial/`: six geographic GeoJSON layers, plus three transparent categorical image overlays for Leaflet.
-- `data/spatial_manifest.json`: relative paths, image bounds (latitude, longitude), source classes, colours and original pixel-area totals.
-- `data/results/`: original summary CSVs, plus final assessed Fire 238 class statistics derived from the masked raster. The preliminary GEE severity CSV is intentionally excluded from this public-facing package. Keep the original in the local project archive. Individual flagged FRI records are also excluded; the QA summary remains included.
-- `maps/`: four original 300 dpi maps, unchanged.
-- `22_prepare_dashboard_data.py`: reproducible preparation script (GDAL/OGR, NumPy, Pillow).
+An interactive geospatial assessment of forest resources, historical disturbance, wildfire extent and satellite-derived burn severity within the Prince Albert Timber Supply Area (TSA), Saskatchewan, Canada.
 
-## Use
-Copy the contents into the local `08_portfolio/dashboard` folder. The static HTML/JavaScript dashboard is the next development step; this package contains prepared data, not the website itself. When using Leaflet use the raster image bounds in the manifest with the default EPSG:3857 map and the GeoJSON coordinates as supplied.
+**Author:** Oluwaseyi Ezekiel  
+**Completed:** December 2026  
+**Project type:** Independent Geospatial Portfolio Project
 
-## Accuracy and limitations
-- GeoJSON simplification tolerances: TSA 30 m, province 250 m, ecoregions 150 m, FRI 45 m, Fire 238 outline 20 m, 2025 fires 30 m; FRI footprint clipped to the TSA before simplification. Geometries are visualization-only, not authoritative analysis inputs.
-- Raster display overlays reprojected to EPSG:3857 using nearest-neighbour resampling. Output display cells are 35 m (severity) or 70 m (historical disturbance) in Web Mercator, not ground distances. Original projected 20 m and 30 m cells determine statistics. NoData is transparent. Historical palettes are adjusted for web visibility; the original static maps retain their own colours.
-- Fire 238 validated total 1,480,078 pixels, 59,203.12 ha. Classes 6 and 7 combined 39,237.52 ha (66.27610166%, displayed 66.28%). Preliminary dNBR classification: 2024 vs 2026 imagery, no field validation, post-fire recovery may influence spectral response.
-- Harvest 840,557 pixels = 75,650.13 ha; wildfire 1,472,166 pixels = 132,494.94 ha. Historical denominator is 3,160,058.94 ha (rasterized projected TSA), different from the vector-based 3,272,349.43 ha used for FRI and NBAC summaries.
-- 2025 wildfire features: 19 records, not necessarily 19 unique fire events (one ID repeats). Only the fire ID, year, cause and version are exposed in GeoJSON. Use the original summary CSV for analysis; do not calculate statistics from simplified web geometries.
-- Ecoregions: seven source features representing three named ecoregions. Regional statistics correspond to the full respective analyzed ecoregions, not the TSA alone.
-- Source attribution: Government of Saskatchewan (FRI and Timber Supply Areas); Statistics Canada (provincial boundary, exact edition to confirm); Natural Resources Canada (National Burned Area Composite 2025 and NTEMS 1985–2020 harvest/fire products accessed via GEE community catalog); Copernicus Sentinel-2 (2024, 2026). Ecoregion boundaries: use the original project data register to confirm exact edition/provider attribution before publication. Full methodological references and publication conditions should be documented in the technical report.
+## Project Overview
+
+This project integrates forest inventory datasets, ecological boundaries, historical disturbance products and multispectral satellite imagery to characterize boreal forest landscapes and support environmental monitoring and forest resource assessment.
+
+## Project Objectives
+
+- Assess forest composition, structure, growing stock and inventory coverage.
+- Quantify historical harvesting and wildfire disturbance between 2011 and 2020.
+- Evaluate the spatial extent of 2025 wildfires and their overlap with available forest inventory.
+- Assess satellite-derived burn severity for Fire 238 using Sentinel-2 imagery.
+- Communicate analytical findings through an interactive geospatial dashboard.
+
+## Dashboard Sections
+
+- Overview
+- Forest Inventory
+- Historical Disturbance
+- 2025 Wildfires
+- Fire 238 Burn Severity
+- Maps and Methodology
+
+## Tools and Technologies
+
+### Geospatial Analysis
+
+- QGIS
+- Google Earth Engine
+- Python
+- GDAL, OGR and OSR
+- NumPy and SciPy
+
+### Web Development and Visualization
+
+- HTML, CSS and JavaScript
+- Leaflet
+- Chart.js
+- Papa Parse
+- Git and GitHub Pages
+
+## Repository Structure
+
+- `data/spatial/` — Geographic vector layers and classified raster overlays.
+- `data/results/` — Statistical summaries and quality assurance outputs.
+- `data/spatial_manifest.json` — Spatial metadata, raster bounds and classification information.
+- `maps/` — Static cartographic outputs.
+- HTML, CSS and JavaScript files — Interactive dashboard interface and functionality.
+
+Original source datasets and analytical processing scripts are maintained separately in the local project archive.
+
+## Data Sources and Acknowledgments
+
+- Government of Saskatchewan — Forest Resource Inventory and Timber Supply Areas.
+- Agriculture and Agri-Food Canada — National Ecological Framework, Ecoregions.
+- Statistics Canada — Province and Territory 2026, published November 2026. Licensed under the Open Government Licence – Canada.
+- Natural Resources Canada — National Burned Area Composite, 2025.
+- Hermosilla et al. — Canada Landsat-derived forest harvest and wildfire disturbance products, accessed through the Google Earth Engine community catalog curated by Samapriya Roy.
+- European Union Copernicus Programme — Modified Copernicus Sentinel data (2024 and 2026).
+- Google Earth Engine — Cloud Score+, licensed under Creative Commons Attribution 4.0 International.
+- OpenStreetMap contributors — Web map basemap.
+
+Detailed source links, analytical parameters and quality assurance procedures are documented on the Maps and Methodology page.
+
+Third-party datasets remain subject to their respective licenses and attribution requirements. Original source data have been processed, clipped, summarized or simplified for this project.
+
+## Analytical Limitations
+
+- Forest inventory coverage is incomplete and does not represent current conditions throughout the entire study area.
+- Historical disturbance patches represent connected raster pixels rather than independently verified disturbance events.
+- Wildfire perimeter intersections indicate spatial exposure rather than confirmed forest damage.
+- Satellite-derived burn severity represents spectral change and has not been locally field-validated.
+- Web map geometries and raster overlays are intended for visualization rather than authoritative spatial analysis.
+- Numerical reconciliation establishes internal consistency, not independent thematic or spatial accuracy.
+
+## Running Locally
+
+From the repository directory, start a local web server:
+
+```bash
+python -m http.server 8000
+```
+
+Open `http://localhost:8000` in a web browser.
+
+## Copyright and Reuse
+
+Copyright © 2026 Oluwaseyi Ezekiel. All rights reserved.
+
+This project is publicly accessible for professional review, educational reference and portfolio demonstration.
+
+Original project content is subject to the terms in the LICENSE file. Third-party datasets and software remain subject to their respective licenses.
+
+## Disclaimer
+
+This independent portfolio project is not an official Government of Saskatchewan product and is not endorsed by the referenced data providers.
+
+The findings are intended for educational and professional demonstration rather than operational forest management decisions.
+
+## Author
+
+Oluwaseyi Ezekiel
+
+Master of Geomatics for Environmental Management  
+University of British Columbia
+
+[Geospatial Portfolio](https://oluwaseyigezekiel.github.io/portfolio/)

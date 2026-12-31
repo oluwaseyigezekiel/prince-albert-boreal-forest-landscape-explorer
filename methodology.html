@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,21 +5,17 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Maps &amp; Methodology | Prince Albert Forest Landscape Explorer</title>
+    <title>Maps &amp; Methodology | Prince Albert Boreal Forest Landscape Explorer</title>
 
-    <title>Prince Albert | Forest Landscape Explorer</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-    <link rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     <link rel="stylesheet" href="style.css">
 
-    <script
-        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        defer></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 
     <script src="methodology.js" defer></script>
 
@@ -32,7 +27,7 @@
 
     <header>
 
-        <h1>Prince Albert Forest Landscape Explorer</h1>
+        <h1>Prince Albert Boreal Forest Landscape Explorer</h1>
 
         <div class="header-meta">
 
@@ -75,8 +70,8 @@
 
             <p class="overview-lead">
                 Spatial datasets, analytical methods and quality
-                assurance supporting the Prince Albert Forest
-                Landscape Explorer.
+                assurance supporting the Prince Albert Boreal
+                Forest Landscape Explorer.
             </p>
 
             <p>
@@ -86,9 +81,7 @@
                 resource and landscape disturbance assessments.
             </p>
 
-            <div class="section-navigation"
-                role="navigation"
-                aria-label="Methodology sections">
+            <div class="section-navigation" role="navigation" aria-label="Methodology sections">
 
                 <strong>Explore this page</strong>
 
@@ -171,11 +164,7 @@
                             Raster opacity:
                         </label>
 
-                        <input type="range"
-                            id="landscapeOpacity"
-                            min="0"
-                            max="100"
-                            value="85">
+                        <input type="range" id="landscapeOpacity" min="0" max="100" value="85">
 
                         <span id="landscapeOpacityValue">
                             85%
@@ -185,8 +174,7 @@
 
                 </div>
 
-                <div id="landscapeMap"
-                    aria-label="Interactive map of forest resources and landscape disturbance">
+                <div id="landscapeMap" aria-label="Interactive map of forest resources and landscape disturbance">
                 </div>
 
                 <p class="data-note">
@@ -235,8 +223,7 @@
                             <td>
 
                                 <a href="https://open.canada.ca/data/en/dataset/0518d6a1-5630-cd57-9235-a215ee02d42e"
-                                    target="_blank"
-                                    rel="noopener noreferrer">
+                                    target="_blank" rel="noopener noreferrer">
 
                                     Forest Resource Inventory
                                     (FRI) – Forest Stands
@@ -266,8 +253,7 @@
                             <td>
 
                                 <a href="https://open.canada.ca/data/en/dataset/e92b1a52-5f58-76a7-248f-cb9c4960991a"
-                                    target="_blank"
-                                    rel="noopener noreferrer">
+                                    target="_blank" rel="noopener noreferrer">
 
                                     Timber Supply Areas
 
@@ -292,8 +278,7 @@
 
                             <td>
 
-                                <a href="https://sis.agr.gc.ca/cansis/nsdb/ecostrat/gis_data.html"
-                                    target="_blank"
+                                <a href="https://sis.agr.gc.ca/cansis/nsdb/ecostrat/gis_data.html" target="_blank"
                                     rel="noopener noreferrer">
 
                                     National Ecological Framework –
@@ -320,11 +305,10 @@
 
                             <td>
 
-                                <a href="https://www.statcan.gc.ca/"
-                                    target="_blank"
-                                    rel="noopener noreferrer">
+                                <a href="https://www12.statcan.gc.ca/census-recensement/2026/geo/sip-pis/boundary-limites/index2026-eng.cfm?Year=26"
+                                    target="_blank" rel="noopener noreferrer">
 
-                                    Saskatchewan Provincial Boundary
+                                    Province and Territory 2026
 
                                 </a>
 
@@ -332,7 +316,10 @@
 
                             <td>Statistics Canada</td>
 
-                            <td>Vector</td>
+                            <td>
+                                Vector | 2026 Census boundary |
+                                Published November 2026
+                            </td>
 
                             <td>Provincial geographic context</td>
 
@@ -342,8 +329,7 @@
 
                             <td>
 
-                                <a href="https://gee-community-catalog.org/"
-                                    target="_blank"
+                                <a href="https://gee-community-catalog.org/projects/ca_forest_harvest/" target="_blank"
                                     rel="noopener noreferrer">
 
                                     Canadian Forest Harvest
@@ -353,8 +339,9 @@
                             </td>
 
                             <td>
-                                SAT-IO community catalog,
-                                accessed through Google Earth Engine
+                                Natural Resources Canada;
+                                accessed through the SAT-IO
+                                Google Earth Engine community catalog
                             </td>
 
                             <td>
@@ -374,8 +361,7 @@
 
                             <td>
 
-                                <a href="https://gee-community-catalog.org/"
-                                    target="_blank"
+                                <a href="https://gee-community-catalog.org/projects/ca_forest_fire/" target="_blank"
                                     rel="noopener noreferrer">
 
                                     Canadian Forest Fire
@@ -385,8 +371,9 @@
                             </td>
 
                             <td>
-                                SAT-IO community catalog,
-                                accessed through Google Earth Engine
+                                Natural Resources Canada;
+                                accessed through the SAT-IO
+                                Google Earth Engine community catalog
                             </td>
 
                             <td>
@@ -406,8 +393,7 @@
 
                             <td>
 
-                                <a href="https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/"
-                                    target="_blank"
+                                <a href="https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/" target="_blank"
                                     rel="noopener noreferrer">
 
                                     National Burned Area Composite (NBAC)
@@ -438,8 +424,7 @@
                             <td>
 
                                 <a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED"
-                                    target="_blank"
-                                    rel="noopener noreferrer">
+                                    target="_blank" rel="noopener noreferrer">
 
                                     Sentinel-2 Harmonized
                                     Surface Reflectance
@@ -470,8 +455,7 @@
                             <td>
 
                                 <a href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED"
-                                    target="_blank"
-                                    rel="noopener noreferrer">
+                                    target="_blank" rel="noopener noreferrer">
 
                                     Cloud Score+
 
@@ -499,6 +483,46 @@
 
             </div>
 
+            <div class="methodology-note">
+
+                <h3>Data Licensing and Attribution</h3>
+
+                <p>
+                    Contains information licensed under the
+                    <a href="https://gisappl.saskatchewan.ca/Html5Ext/Resources/GOS_Standard_Unrestricted_Use_Data_Licence_v2.0.pdf"
+                        target="_blank" rel="noopener noreferrer">
+                        Government of Saskatchewan Standard Unrestricted
+                        Use Data Licence (Version 2.0)
+                    </a>.
+                </p>
+
+                <p>
+                    Contains information licensed under the
+                    <a href="https://open.canada.ca/en/open-government-licence-canada" target="_blank"
+                        rel="noopener noreferrer">
+                        Open Government Licence – Canada
+                    </a>.
+                </p>
+
+                <p>
+                    Historical Landsat-derived disturbance products:
+                    Hermosilla et al. (2016), accessed through
+                    the SAT-IO Google Earth Engine community catalog.
+                </p>
+
+                <p>
+                    Modified Copernicus Sentinel data (2024, 2026).
+                    Cloud Score+ data provided by Google.
+                </p>
+
+                <p>
+                    Original datasets have been processed, clipped,
+                    summarized or simplified for this independent
+                    portfolio project. No endorsement by the
+                    original data providers is implied.
+                </p>
+
+            </div>
 
             <!-- EXACT EARTH ENGINE ASSET IDENTIFIERS -->
 
@@ -533,11 +557,9 @@
                 </p>
 
                 <p class="data-note">
-                    The historical disturbance products are
-                    identified by their Earth Engine access
-                    assets. Original producer citations and
-                    the exact provincial boundary release
-                    have not been independently confirmed.
+                    Earth Engine asset identifiers are retained
+                    to support dataset traceability and analytical
+                    reproducibility.
                 </p>
 
             </details>
@@ -546,9 +568,7 @@
 
                 Basemap:
 
-                <a href="https://www.openstreetmap.org/copyright"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
 
                     OpenStreetMap contributors
 
@@ -576,9 +596,7 @@
 
             <div class="workflow-diagram">
 
-                <svg viewBox="0 0 1000 470"
-                    role="img"
-                    aria-labelledby="workflow-title">
+                <svg viewBox="0 0 1000 470" role="img" aria-labelledby="workflow-title">
 
                     <title id="workflow-title">
                         Forest landscape analytical workflow
@@ -586,15 +604,9 @@
 
                     <defs>
 
-                        <marker id="workflow-arrow"
-                            markerWidth="8"
-                            markerHeight="8"
-                            refX="7"
-                            refY="4"
-                            orient="auto">
+                        <marker id="workflow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
 
-                            <path d="M0,0 L8,4 L0,8 Z"
-                                fill="#36745D" />
+                            <path d="M0,0 L8,4 L0,8 Z" fill="#36745D" />
 
                         </marker>
 
@@ -603,50 +615,38 @@
 
                     <!-- CONNECTORS -->
 
-                    <g fill="none"
-                        stroke="#36745D"
-                        stroke-width="2">
+                    <g fill="none" stroke="#36745D" stroke-width="2">
 
-                        <path d="M500 75 V100 H180 V125"
-                            marker-end="url(#workflow-arrow)" />
+                        <path d="M500 75 V100 H180 V125" marker-end="url(#workflow-arrow)" />
 
-                        <path d="M500 75 V125"
-                            marker-end="url(#workflow-arrow)" />
+                        <path d="M500 75 V125" marker-end="url(#workflow-arrow)" />
 
-                        <path d="M500 100 H820 V125"
-                            marker-end="url(#workflow-arrow)" />
+                        <path d="M500 100 H820 V125" marker-end="url(#workflow-arrow)" />
 
                         <path d="M180 205 V235 H500" />
 
                         <path d="M820 205 V235 H500" />
 
-                        <path d="M500 205 V260"
-                            marker-end="url(#workflow-arrow)" />
+                        <path d="M500 205 V260" marker-end="url(#workflow-arrow)" />
 
-                        <path d="M500 320 V345"
-                            marker-end="url(#workflow-arrow)" />
+                        <path d="M500 320 V345" marker-end="url(#workflow-arrow)" />
 
-                        <path d="M500 405 V425"
-                            marker-end="url(#workflow-arrow)" />
+                        <path d="M500 405 V425" marker-end="url(#workflow-arrow)" />
 
                     </g>
 
 
                     <!-- DATA PREPARATION -->
 
-                    <rect x="300" y="10"
-                        width="400" height="65"
-                        rx="6" fill="#173F35" />
+                    <rect x="300" y="10" width="400" height="65" rx="6" fill="#173F35" />
 
-                    <text x="500" y="36"
-                        class="wf-title-light">
+                    <text x="500" y="36" class="wf-title-light">
 
                         Data Acquisition &amp; Preparation
 
                     </text>
 
-                    <text x="500" y="57"
-                        class="wf-text-light">
+                    <text x="500" y="57" class="wf-text-light">
 
                         QGIS · Python · Google Earth Engine
 
@@ -655,40 +655,32 @@
 
                     <!-- ANALYTICAL BRANCHES -->
 
-                    <g fill="#F0F5F1"
-                        stroke="#36745D"
-                        stroke-width="1.5">
+                    <g fill="#F0F5F1" stroke="#36745D" stroke-width="1.5">
 
-                        <rect x="40" y="125"
-                            width="280" height="80" rx="6" />
+                        <rect x="40" y="125" width="280" height="80" rx="6" />
 
-                        <rect x="360" y="125"
-                            width="280" height="80" rx="6" />
+                        <rect x="360" y="125" width="280" height="80" rx="6" />
 
-                        <rect x="680" y="125"
-                            width="280" height="80" rx="6" />
+                        <rect x="680" y="125" width="280" height="80" rx="6" />
 
                     </g>
 
 
                     <!-- FOREST INVENTORY -->
 
-                    <text x="180" y="151"
-                        class="wf-title">
+                    <text x="180" y="151" class="wf-title">
 
                         Forest Inventory
 
                     </text>
 
-                    <text x="180" y="174"
-                        class="wf-text">
+                    <text x="180" y="174" class="wf-text">
 
                         Composition · Structure
 
                     </text>
 
-                    <text x="180" y="191"
-                        class="wf-text">
+                    <text x="180" y="191" class="wf-text">
 
                         Inventory coverage
 
@@ -697,22 +689,19 @@
 
                     <!-- DISTURBANCE ANALYSIS -->
 
-                    <text x="500" y="151"
-                        class="wf-title">
+                    <text x="500" y="151" class="wf-title">
 
                         Disturbance Analysis
 
                     </text>
 
-                    <text x="500" y="174"
-                        class="wf-text">
+                    <text x="500" y="174" class="wf-text">
 
                         Harvest · Wildfire
 
                     </text>
 
-                    <text x="500" y="191"
-                        class="wf-text">
+                    <text x="500" y="191" class="wf-text">
 
                         Extent · Patch analysis
 
@@ -721,22 +710,19 @@
 
                     <!-- BURN SEVERITY INTEGRATION -->
 
-                    <text x="820" y="151"
-                        class="wf-title">
+                    <text x="820" y="151" class="wf-title">
 
                         Burn Severity Integration
 
                     </text>
 
-                    <text x="820" y="174"
-                        class="wf-text">
+                    <text x="820" y="174" class="wf-text">
 
                         dNBR · Severity classification
 
                     </text>
 
-                    <text x="820" y="191"
-                        class="wf-text">
+                    <text x="820" y="191" class="wf-text">
 
                         Forest inventory integration
 
@@ -745,21 +731,15 @@
 
                     <!-- QUALITY ASSURANCE -->
 
-                    <rect x="300" y="260"
-                        width="400" height="60"
-                        rx="6"
-                        fill="#F0F5F1"
-                        stroke="#36745D" />
+                    <rect x="300" y="260" width="400" height="60" rx="6" fill="#F0F5F1" stroke="#36745D" />
 
-                    <text x="500" y="284"
-                        class="wf-title">
+                    <text x="500" y="284" class="wf-title">
 
                         Quality Assurance
 
                     </text>
 
-                    <text x="500" y="304"
-                        class="wf-text">
+                    <text x="500" y="304" class="wf-text">
 
                         Spatial, attribute and statistical validation
 
@@ -768,21 +748,15 @@
 
                     <!-- DATA EXPORT -->
 
-                    <rect x="300" y="345"
-                        width="400" height="60"
-                        rx="6"
-                        fill="#F0F5F1"
-                        stroke="#36745D" />
+                    <rect x="300" y="345" width="400" height="60" rx="6" fill="#F0F5F1" stroke="#36745D" />
 
-                    <text x="500" y="369"
-                        class="wf-title">
+                    <text x="500" y="369" class="wf-title">
 
                         Data Export
 
                     </text>
 
-                    <text x="500" y="389"
-                        class="wf-text">
+                    <text x="500" y="389" class="wf-text">
 
                         CSV · GeoJSON · PNG · JSON manifest
 
@@ -791,13 +765,9 @@
 
                     <!-- DASHBOARD -->
 
-                    <rect x="300" y="425"
-                        width="400" height="40"
-                        rx="6"
-                        fill="#173F35" />
+                    <rect x="300" y="425" width="400" height="40" rx="6" fill="#173F35" />
 
-                    <text x="500" y="450"
-                        class="wf-title-light">
+                    <text x="500" y="450" class="wf-title-light">
 
                         Interactive GIS Dashboard
 
@@ -1830,8 +1800,7 @@
                 Chart.js and Papa Parse.
             </p>
 
-            <a href="index.html"
-                class="overview-button">
+            <a href="index.html" class="overview-button">
 
                 Return to Project Overview &rarr;
 
